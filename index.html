@@ -123,15 +123,12 @@ img, video, .cut, .chunk { -webkit-user-select: none; user-select: none; -webkit
 .field-bg { width: 100%; height: 100%; object-fit: cover; }
 .field-jelly { position: absolute; z-index: 3; transform-origin: 50% 98%; -webkit-transform: translateZ(0); will-change: transform; } /* its own layer, so a playing film (iOS draws it on top) never covers the cuts */
 .field-jelly img { width: 100%; height: auto; visibility: hidden; }
-/* Shovel cuts live in a layer masked by the jelly's own silhouette, so nothing pokes into the sky */
-.field-jelly .digs { position: absolute; inset: 0; pointer-events: none; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-/* image urls written out per cover (Safari drops a url passed through a CSS variable into a mask, which hid every cut) */
-.meadow:not(.meadow-m) .digs { -webkit-mask-image: url(field-jelly2.webp); mask-image: url(field-jelly2.webp); }
-.meadow-m .digs { -webkit-mask-image: url(field-jelly-m.webp); mask-image: url(field-jelly-m.webp); }
+/* Shovel cuts: no CSS mask (Safari can drop a mask on this layer and hide every cut); the script only digs where the whole cut sits on jelly */
+.field-jelly .digs { position: absolute; inset: 0; pointer-events: none; }
 .meadow:not(.meadow-m) .cut { background-image: url(field-jelly2.webp); }
 .meadow-m .cut { background-image: url(field-jelly-m.webp); }
 /* One cut: the jelly's own pixels seen deeper inside, a shadowed upper lip and a wet bright lower edge */
-.cut { position: absolute; width: var(--w); aspect-ratio: .82; translate: -50% -42%; border-radius: 46% 46% 50% 50% / 38% 38% 62% 62%;
+.cut { position: absolute; width: var(--w); height: var(--h); translate: -50% -42%; border-radius: 46% 46% 50% 50% / 38% 38% 62% 62%;
   background-repeat: no-repeat; filter: brightness(.64) saturate(1.3) contrast(1.1);
   overflow: hidden; }
 .cut::before { content: ""; position: absolute; inset: 0; border-radius: inherit;
@@ -1844,13 +1841,25 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
       const r = box.getBoundingClientRect();
       const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
       if (u < 0 || u > 1 || v < 0 || v > .97) return;
-      if (hc && hc.getImageData(u * hit.width | 0, v * hit.height | 0, 1, 1).data[3] < 160) return;
+      // solid jelly under the pointer? (read from the cut-out's alpha; if the browser will not let us read it, use the dome's rough shape)
+      const solid = (x, y) => {
+        if (x < 0 || x > 1 || y < 0 || y > 1) return false;
+        if (hc) try { return hc.getImageData(x * (hit.width - 1) | 0, y * (hit.height - 1) | 0, 1, 1).data[3] >= 160; } catch (err) { hc = null; }
+        const dx = (x - .5) / .5, dy = (y - .62) / .6; return dx * dx + dy * dy < .9 && y > .06;
+      };
+      if (!solid(u, v)) return;
+      const W = .07 + Math.random() * .03, H = W / AR, depth = H * .15;
+      // the whole cut must sit on jelly (it replaces the mask): try it smaller near the edges, else skip
+      let Wk = W;
+      const fits = w => { const hw = w / 2, hh = w / AR / A; return [[-1, -.42], [1, -.42], [-1, .58], [1, .58], [0, -.42], [0, .58], [-1, .08], [1, .08]].every(([a, b]) => solid(u + a * hw * .82, v + b * hh * .9)); };
+      while (!fits(Wk) && Wk > W * .45) Wk *= .8;
+      if (!fits(Wk)) return;
       dispatchEvent(new Event('jellydig'));
       setTimeout(() => {
         // the cut shows the jelly from a little higher up, as if looking at the far wall of the hole
-        const W = .07 + Math.random() * .03, H = W / AR, depth = H * .15;
+        const W = Wk, H = W / AR, depth = H * .15;
         const c = document.createElement('i'); c.className = 'cut';
-        c.style.left = `${u * 100}%`; c.style.top = `${v * 100}%`; c.style.setProperty('--w', `${W * 100}%`);
+        c.style.left = `${u * 100}%`; c.style.top = `${v * 100}%`; c.style.setProperty('--w', `${W * 100}%`); c.style.setProperty('--h', `${H / A * 100}%`);
         c.style.backgroundSize = `${100 / W}% auto`;
         c.style.backgroundPosition = `${(u - W / 2) / (1 - W) * 100}% ${(v * A - H * .42 - depth) / (A - H) * 100}%`;
         // follow the jelly's surface: the dome flattens a cut seen from the side, the tapering flanks lean it and narrow it

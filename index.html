@@ -220,6 +220,7 @@ img, video, .cut, .chunk { -webkit-user-select: none; user-select: none; -webkit
 /* A grey block keeps the place of images still to come */
 .d-row.hold { background: #C4C4C4; }
 .d-media .d-row img { aspect-ratio: var(--r); height: auto; object-fit: cover; }
+@media (min-width: 821px) { .d-media.span2 { grid-row: span 2; } }
 .d-media .soon { width: min(100%, 420px); justify-self: center; }
 .d-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); background: color-mix(in srgb, var(--pbg) 40%, #fff); }
 .d-grid button { all: unset; display: block; aspect-ratio: var(--ar, .8); cursor: zoom-in; }
@@ -740,13 +741,13 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
         { h: 'VMD', text: ['흰 말 ‘녹인’이 일상 속 쉼으로 이끄는 브랜드 스토리를 바탕으로, 관람객이 차를 살펴보는 동안 잠시 물가에 머무는 기분을 느끼길 바랐습니다. 북유럽 물가의 고요한 분위기를 담기 위해 작은 연못 위에 물결무늬 유리블록을 쌓아 진열대를 만들었습니다. 연못가의 이끼를 진열대 위까지 이어 티 패키지와 찻잔이 풍경의 일부처럼 보이도록 했습니다. 벽면 간판은 로고를 담은 종이 한 장을 금속 봉에 걸어, 얇고 가벼운 티페이퍼의 형태를 떠올리도록 했습니다.'],
           media: [{ flow: 'nkex', h: 230, keys: ['e1', 'e2', 'e6', 'e3', 'e4', 'e5', 'e7', 'e8', 'e9', 'e10'], r: { e1: .6666, e2: .6666, e6: .6667, e3: 1.498, e4: 1.5, e5: 1.5, e7: .8, e8: .8, e9: .8, e10: 1.5 } }] },
       ] },
-    { slug: 'hearts2house', cat: 'branding', name: 'Hearts2House', bg: '#B5DCFF',
+    { slug: 'hearts2house', cat: 'branding', name: 'Hearts2House', bg: '#B5DCFF', mspan: true,
       text: 'Hearts2House는 Hearts2Hearts의 세계관을 디저트로 풀어낸 가상의 F&B 브랜드입니다. 멤버들이 파자마 파티를 즐기는 아지트를 콘셉트로, S2 로고를 케이크로 재해석하고 침대와 베개, 말발굽을 모티프로 디저트와 패키지를 디자인했습니다. 곳곳에 행운의 상징과 메시지를 담아 팬들이 이를 찾아보는 재미까지 즐길 수 있도록 기획했습니다.',
       meta: [['Date', '2025.11-2025.12'], ['Type', 'Spec F&B Branding'], ['Team', 'Personal Project'], ['Tools', 'GPT, Claude, Higgsfield, Nano Banna, Kling AI, Seedance, Adobe Photoshop']],
-      media: [],
+      media: ['h2h-1c.jpg'],
       sections: [
-        { h: 'Logo', text: ['Hearts2House의 로고는 Hearts2Hearts의 아이덴티티인 S2를 기반으로 디저트 브랜드에 맞게 재해석한 디자인입니다. S2 형태를 케이크로 확장하고, 상단의 촛불과 가운데가 갈라진 구조를 통해 파자마 파티와 ‘함께 나누는 디저트’를 상징했습니다. 또한 종이접기에서 착안한 가위로 오린 듯한 형태를 적용해, 동아리에서 직접 만든 듯한 손맛과 친밀한 분위기를 담았습니다.'], media: ['h2h-1.jpg'] },
-        { h: 'Concept Photo', text: [], media: [{ row: ['h2h-a.jpg', 'h2h-b.jpg'], r: '242 / 302', n: 3, hold: '728 / 909' }, 'h2h-bed.jpg', 'h2h-3.jpg'] },
+        { h: 'Logo', text: ['Hearts2House의 로고는 Hearts2Hearts의 아이덴티티인 S2를 기반으로 디저트 브랜드에 맞게 재해석한 디자인입니다. S2 형태를 케이크로 확장하고, 상단의 촛불과 가운데가 갈라진 구조를 통해 파자마 파티와 ‘함께 나누는 디저트’를 상징했습니다. 또한 종이접기에서 착안한 가위로 오린 듯한 형태를 적용해, 동아리에서 직접 만든 듯한 손맛과 친밀한 분위기를 담았습니다.'], media: [] },
+        { h: 'Concept Photo', text: [], media: [{ row: ['h2h-a.jpg', 'h2h-b.jpg'], r: '242 / 302', n: 3, hold: '728 / 909' }, { row: ['h2h-bed.jpg', 'h2h-choc.jpg'], r: '880 / 1168' }, 'h2h-3.jpg'] },
       ] },
     { slug: 'mevvment', cat: 'branding', name: 'Mevvment', bg: '#000000', fg: '#FFFFFF',
       text: 'MEVVMENT는 MEOVV를 exclusive, charismatic, seductive한 이미지로 포지셔닝한 가상의 앨범 프로젝트입니다. 사냥꾼을 테마로, 세상을 향해 시선을 곤두세우고 본능적으로 목표를 포착하는 모습을 담았습니다. 이름은 MEOVV와 Moment를 결합했으며, 앨범은 고양이의 사냥 대상인 물고기 형태의 키링으로 제작했습니다. 멤버별 상징색과 특징을 반영해 각 키링의 구성을 다르게 디자인했습니다.',
@@ -984,8 +985,8 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     // Several shoots on one page (Profile): each its own date/client beside its own zoomable grid
     if (p.sets) return detailShell(p, bg, fg, p.sets.map(t => `${t.meta ? `<div class="d-text only-meta">${metaHTML(t.meta)}</div>` : ''}<div class="d-media">${t.flow ? flowOf(p.photos, t.grid, t.flow) : gridOf(p.photos, t.grid, t.ar, t.cols || 7)}</div>`));
     // a section is wrapped so phones can show heading, work, then words; on wide screens the wrapper is invisible to the grid
-    const rows = [`<div class="d-text">${intro}</div>${media ? `<div class="d-media"${p.gap != null ? ` style="gap:${p.gap}px"` : ''}>${media}</div>` : ''}`]
-      .concat((p.sections || []).map((s, i) => `<section class="d-sec"><div class="d-text"><h2>${esc(s.h)}</h2>${textHTML(s.text, EN[p.slug]?.sections?.[i])}</div><div class="d-media">${imgs(s.media)}</div></section>`));
+    const rows = [`<div class="d-text">${intro}</div>${media ? `<div class="d-media${p.mspan ? ' span2' : ''}"${p.gap != null ? ` style="gap:${p.gap}px"` : ''}>${media}</div>` : ''}`]
+      .concat((p.sections || []).map((s, i) => `<section class="d-sec"><div class="d-text"><h2>${esc(s.h)}</h2>${textHTML(s.text, EN[p.slug]?.sections?.[i])}</div>${p.mspan && !s.media.length ? '' : `<div class="d-media">${imgs(s.media)}</div>`}</section>`));
     return detailShell(p, bg, fg, rows);
   }
   function detailShell(p, bg, fg, rows) {

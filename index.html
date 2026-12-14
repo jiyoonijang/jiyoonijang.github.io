@@ -486,7 +486,8 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
   .lightbox { grid-template-columns: auto; gap: 0; padding: 56px 16px 16px; }
   .lightbox .nav { display: none; }
   .lightbox figure, .lightbox.wide figure { height: auto; max-width: none; width: min(calc(100vw - 32px), calc((100svh - 90px) * var(--arn, .8))); aspect-ratio: var(--arn, .8); }
-  .turn-row button { width: 64px; }
+  .turn-row { flex-wrap: nowrap; gap: 8px; }
+  .turn-row button { width: auto; flex: 1 1 0; max-width: 64px; min-width: 0; }
 }
 @media (max-width: 520px) {
   .form { grid-template-columns: 1fr; }
@@ -669,7 +670,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     { slug: 'mevvment', cat: 'branding', name: 'Mevvment', bg: '#000000', fg: '#FFFFFF',
       text: 'MEVVMENT는 MEOVV를 exclusive, charismatic, seductive한 이미지로 포지셔닝한 가상의 앨범 프로젝트입니다. 사냥꾼을 테마로, 세상을 향해 시선을 곤두세우고 본능적으로 목표를 포착하는 모습을 담았습니다. 이름은 MEOVV와 Moment를 결합했으며, 앨범은 고양이의 사냥 대상인 물고기 형태의 키링으로 제작했습니다. 멤버별 상징색과 특징을 반영해 각 키링의 구성을 다르게 디자인했습니다.',
       meta: [['Date', '2025.09-2025.10'], ['Type', 'Spec Album Design'], ['Team', '장지윤, 오성건, 박예진, 이예은'], ['Role', 'Concept Development, Album Design'], ['Tools', 'Midjourney, GPT, Nano Banana, Kling AI, Adobe Photoshop, Adobe Premiere Pro']],
-      media: ['mevv-1.jpg', 'mevv-2.jpg', { turn: ['gawon', 'ella', 'narin', 'suin'] }], gap: 90,
+      media: ['mevv-1.jpg', 'mevv-2.jpg', { turn: ['gawon', 'ella', 'narin', 'suin', 'anna'] }], gap: 90,
       music: ['mevv-1.mp3', 'mevv-2.mp3', 'mevv-3.mp3', 'mevv-4.mp3'] },
     { slug: 'nokkin', cat: 'branding', name: 'NOKKIN' },
     { slug: 'picto', cat: 'branding', name: 'Picto', bg: '#BDF0A5',

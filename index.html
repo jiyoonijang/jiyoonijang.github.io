@@ -237,7 +237,72 @@ img, video, .cut, .chunk { -webkit-user-select: none; user-select: none; -webkit
 .d-flow button:hover img { filter: brightness(1.06); }
 .d-flow img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 700px) { .d-flow { --h: 110px; } }
+/* Poster picker: one big, the others small underneath */
+.psel { display: grid; gap: 22px; min-width: 0; }
+.psel-stage { position: relative; width: var(--w); justify-self: center; aspect-ratio: var(--ar); }
+.psel-stage > img, .psel-stage > .film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; aspect-ratio: auto; background: none; }
+.psel-stage > .film video { object-fit: contain; background: none; }
+.psel-row { display: flex; justify-content: center; gap: 12px; }
+.psel-row button { all: unset; position: relative; cursor: pointer; height: 96px; aspect-ratio: var(--r); opacity: .5; transition: opacity .3s, transform .45s var(--spring); }
+.psel-row button:hover { opacity: .85; transform: translateY(-3px); }
+.psel-row button[aria-pressed="true"] { opacity: 1; transform: translateY(-5px); }
+.psel-row button:focus-visible { outline: 1px solid var(--pfg); outline-offset: 4px; }
+.psel-row img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.psel-play { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: translate(-35%, -50%); border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; filter: drop-shadow(0 1px 3px rgba(0,0,0,.45)); }
+@media (max-width: 600px) { .psel-stage { width: 86%; } .psel-row button { height: 72px; } }
+/* Posters side by side (Poster page) */
+.d-wall { gap: 16px; }
+.d-flow > .film { flex: var(--r) 1 calc(var(--r) * var(--h)); }
+@media (max-width: 600px) { .d-wall { gap: 8px; } .d-wall[style*="width"] { width: 64% !important; } }
 #v-profile .d-grid, #v-event .d-grid, #v-snap .d-grid { background: none; }
+/* Club Annual Zine flipbook: two pages side by side, a leaf turns over the spine (media/zbook-*.wasm) */
+.fb { display: grid; gap: 14px; min-width: 0; --fbw: 100%; }
+.fb-book { position: relative; width: var(--fbw); aspect-ratio: calc(var(--par) * 2); perspective: 2600px; justify-self: center; touch-action: pan-y; }
+.fb-pg { position: absolute; top: 0; bottom: 0; width: 50%; }
+.fb-l { left: 0; } .fb-r { right: 0; }
+.fb-pg img, .fb-face img { width: 100%; height: 100%; display: block; object-fit: cover; background: #fff; }
+.fb-pg:not(.blank) { box-shadow: 0 2px 12px rgba(0, 0, 0, .14); }
+.fb-pg.blank img { visibility: hidden; }
+.fb-pg::after, .fb-face::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.fb-l:not(.blank)::after, .fb-leaf.r .fb-back::after, .fb-leaf.l .fb-front::after { background: linear-gradient(to left, rgba(0, 0, 0, .14), rgba(0, 0, 0, 0) 9%); }
+.fb-r:not(.blank)::after, .fb-leaf.r .fb-front::after, .fb-leaf.l .fb-back::after { background: linear-gradient(to right, rgba(0, 0, 0, .14), rgba(0, 0, 0, 0) 9%); }
+.fb-leaf { position: absolute; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; z-index: 3; display: none; }
+.fb-leaf.r { left: 50%; transform-origin: left center; }
+.fb-leaf.l { left: 0; transform-origin: right center; }
+.fb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fb-back { transform: rotateY(180deg); }
+.fb-hit { position: absolute; top: 0; bottom: 0; width: 50%; border: 0; padding: 0; background: none; cursor: pointer; z-index: 4; }
+.fb-hit[data-fb="-1"] { left: 0; } .fb-hit[data-fb="1"] { right: 0; }
+.fb-bar { display: flex; align-items: center; gap: 14px; width: var(--fbw); justify-self: center; font-family: var(--en); font-size: 13px; }
+.fb-bar button { all: unset; cursor: pointer; line-height: 1; padding: 4px 2px; }
+.fb-bar button svg { width: 12px; height: 20px; display: block; }
+.fb-bar input { flex: 1; min-width: 0; accent-color: #111; }
+.fb-count { font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: center; }
+.fb.big { position: fixed; inset: 0; z-index: 75; align-content: center; padding: 3svh 2vw; background: color-mix(in srgb, var(--pbg, #E3E4E3) 96%, transparent); --fbw: min(96vw, calc((94svh - 50px) * var(--par) * 2)); }
+/* Club Annual Zine: photos stay side by side at every width (shrink, never stack); spreads two to a row */
+#v-club-annual-zine .d-wall { flex-wrap: nowrap; }
+#v-club-annual-zine .d-wall > button { flex-basis: 0; min-width: 0; }
+#v-club-annual-zine .d-flow:not(.d-wall) button { flex: 0 0 50%; }
+/* SSS: the shoot in justified rows with thin gaps; inner spreads two to a row, white pages with a soft edge */
+.d-roll { gap: 6px; }
+#v-sss .d-wall { flex-wrap: nowrap; }
+#v-sss .d-wall > * { flex-basis: 0; min-width: 0; }
+.sp { display: grid; gap: 14px; min-width: 0; }
+.sp-stage { position: relative; }
+.sp-big { all: unset; display: block; width: 100%; aspect-ratio: var(--ar); background: #fff; box-shadow: 0 1px 8px rgba(0, 0, 0, .12); cursor: zoom-in; }
+.sp-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sp-go { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 72px; border: 0; padding: 0 8px; background: none; color: #111; cursor: pointer; opacity: .55; transition: opacity .2s; }
+.sp-go:hover { opacity: 1; }
+.sp-go svg { width: 100%; height: 100%; display: block; }
+.sp-go[data-go="-1"] { left: 0; }
+.sp-go[data-go="1"] { right: 0; }
+.sp-count { position: absolute; right: 0; top: calc(100% + 8px); font-family: var(--en); font-size: 13px; display: none; }
+.sp-row { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin; }
+.sp-row button { all: unset; flex: none; height: 74px; aspect-ratio: var(--ar); background: #fff; cursor: pointer; opacity: .55; outline: 2px solid transparent; outline-offset: 2px; transition: opacity .2s, outline-color .2s; }
+.sp-row button:hover { opacity: .85; }
+.sp-row button[aria-pressed="true"] { opacity: 1; outline-color: #111; }
+.sp-row img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 600px) { .sp-row button { height: 52px; } .sp-go { width: 28px; height: 52px; padding: 0 4px; } .d-roll { --h: 96px !important; gap: 4px; } }
 .back { align-self: flex-end; margin-top: auto; padding-top: 120px; font-family: var(--en); font-size: 18px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* NOKKIN: a big picture with small ones under it; pressing a small one melts the big one into it */
@@ -311,6 +376,7 @@ img, video, .cut, .chunk { -webkit-user-select: none; user-select: none; -webkit
 .lightbox figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .lightbox .x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 0; background: none; padding: 0; cursor: pointer; color: #fff; mix-blend-mode: difference; }
 /* Landscape photos fill the width instead of the height */
+.lightbox.exact figure { aspect-ratio: var(--arn); }
 .lightbox.wide figure { height: auto; width: min(calc(100vw - 160px), calc((100svh - 120px) * var(--arn)), 1500px); aspect-ratio: var(--arn); }
 @keyframes pop { from { opacity: 0; transform: scale(.94); } }
 
@@ -741,13 +807,13 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
         { h: 'VMD', text: ['흰 말 ‘녹인’이 일상 속 쉼으로 이끄는 브랜드 스토리를 바탕으로, 관람객이 차를 살펴보는 동안 잠시 물가에 머무는 기분을 느끼길 바랐습니다. 북유럽 물가의 고요한 분위기를 담기 위해 작은 연못 위에 물결무늬 유리블록을 쌓아 진열대를 만들었습니다. 연못가의 이끼를 진열대 위까지 이어 티 패키지와 찻잔이 풍경의 일부처럼 보이도록 했습니다. 벽면 간판은 로고를 담은 종이 한 장을 금속 봉에 걸어, 얇고 가벼운 티페이퍼의 형태를 떠올리도록 했습니다.'],
           media: [{ flow: 'nkex', h: 230, keys: ['e1', 'e2', 'e6', 'e3', 'e4', 'e5', 'e7', 'e8', 'e9', 'e10'], r: { e1: .6666, e2: .6666, e6: .6667, e3: 1.498, e4: 1.5, e5: 1.5, e7: .8, e8: .8, e9: .8, e10: 1.5 } }] },
       ] },
-    { slug: 'hearts2house', cat: 'branding', name: 'Hearts2House', bg: '#B5DCFF', mspan: true,
+    { slug: 'hearts2house', cat: 'branding', name: 'Hearts2House', bg: '#B5DCFF',
       text: 'Hearts2House는 Hearts2Hearts의 세계관을 디저트로 풀어낸 가상의 F&B 브랜드입니다. 멤버들이 파자마 파티를 즐기는 아지트를 콘셉트로, S2 로고를 케이크로 재해석하고 침대와 베개, 말발굽을 모티프로 디저트와 패키지를 디자인했습니다. 곳곳에 행운의 상징과 메시지를 담아 팬들이 이를 찾아보는 재미까지 즐길 수 있도록 기획했습니다.',
       meta: [['Date', '2025.11-2025.12'], ['Type', 'Spec F&B Branding'], ['Team', 'Personal Project'], ['Tools', 'GPT, Claude, Higgsfield, Nano Banna, Kling AI, Seedance, Adobe Photoshop']],
-      media: ['h2h-1c.jpg'],
+      media: [{ row: ['h2h-bed.jpg', 'h2h-choc.jpg'], r: '880 / 1168' }],
       sections: [
-        { h: 'Logo', text: ['Hearts2House의 로고는 Hearts2Hearts의 아이덴티티인 S2를 기반으로 디저트 브랜드에 맞게 재해석한 디자인입니다. S2 형태를 케이크로 확장하고, 상단의 촛불과 가운데가 갈라진 구조를 통해 파자마 파티와 ‘함께 나누는 디저트’를 상징했습니다. 또한 종이접기에서 착안한 가위로 오린 듯한 형태를 적용해, 동아리에서 직접 만든 듯한 손맛과 친밀한 분위기를 담았습니다.'], media: [] },
-        { h: 'Concept Photo', text: [], media: [{ row: ['h2h-a.jpg', 'h2h-b.jpg', 'h2h-c.jpg'], r: '242 / 302' }, { row: ['h2h-bed.jpg', 'h2h-choc.jpg'], r: '880 / 1168' }, 'h2h-3.jpg'] },
+        { h: 'Logo', text: ['Hearts2House의 로고는 Hearts2Hearts의 아이덴티티인 S2를 기반으로 디저트 브랜드에 맞게 재해석한 디자인입니다. S2 형태를 케이크로 확장하고, 상단의 촛불과 가운데가 갈라진 구조를 통해 파자마 파티와 ‘함께 나누는 디저트’를 상징했습니다. 또한 종이접기에서 착안한 가위로 오린 듯한 형태를 적용해, 동아리에서 직접 만든 듯한 손맛과 친밀한 분위기를 담았습니다.'], media: ['h2h-1c.jpg'] },
+        { h: 'Concept Photo', text: [], media: [{ shots: 'h2h-m', n: 4, ar: '4 / 5', w: '64%', pw: '86%', tw: '72px', ptw: '58px' }, 'h2h-3.jpg'] },
       ] },
     { slug: 'mevvment', cat: 'branding', name: 'Mevvment', bg: '#000000', fg: '#FFFFFF',
       text: 'MEVVMENT는 MEOVV를 exclusive, charismatic, seductive한 이미지로 포지셔닝한 가상의 앨범 프로젝트입니다. 사냥꾼을 테마로, 세상을 향해 시선을 곤두세우고 본능적으로 목표를 포착하는 모습을 담았습니다. 이름은 MEOVV와 Moment를 결합했으며, 앨범은 고양이의 사냥 대상인 물고기 형태의 키링으로 제작했습니다. 멤버별 상징색과 특징을 반영해 각 키링의 구성을 다르게 디자인했습니다.',
@@ -827,14 +893,37 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
       text: '드라마 〈소용없어 거짓말〉의 기존 장면을 재구성한 가상 티저 영상입니다. 거짓말을 구별하는 목솔희와 정체를 숨긴 김도하의 대비를 중심으로, 두 인물의 소개부터 만남과 로맨스의 시작까지 45초 안에 압축했습니다. 주요 대사를 중심으로 장면을 연결하고, 인물 전환에 맞춘 타이포그래피와 핑크 포인트 컬러를 활용해 미스터리와 로맨틱 코미디가 공존하는 작품의 분위기를 담았습니다.',
       meta: [['Date', '2023.08'], ['Type', 'Drama Spec Teaser'], ['Team', 'Personal Project'], ['Tools', 'Adobe Premiere Pro, Adobe After Effects, Adobe Illustrator, Adobe Photoshop']],
       media: [{ video: 'liar', mp4only: true, poster: 'liar-1.jpg' }] },
-    { slug: 'sss', cat: 'editorial', name: 'SSS' },
-    { slug: 'poster', cat: 'editorial', name: 'Poster' },
-    { slug: 'club-annual-zine', cat: 'editorial', name: 'Club Annual Zine' },
+    // SSS: book films and photos ({ wall: 'sss' }), then the shoot ({ roll }) and the inner spreads ({ pages }), both bundled in media/sssp-*.wasm
+    { slug: 'sss', cat: 'editorial', name: 'SSS',
+      text: '〈SSS : Sudden Sidi Sleepers〉는 소피 칼의 〈The Sleepers〉(1979)를 오마주해, 야작 도중 갑자기 잠든 시각디자인과 학생 7명을 기록한 작업입니다. 홍문관 7층 717 실기실에서 연출 없이 피로 끝에 찾아온 잠을 그대로 촬영하고, 이후 수면 시간과 졸림 정도, 야작을 하는 이유를 묻는 인터뷰를 함께 담았습니다. 결과물은 쿠션처럼 폭신한 표지의 책으로 만들었고, 내지는 늘어지고 이어지는 잠을 표현하기 위해 아코디언 접지로 구성했습니다. 작은 크기의 책은 작업 중 손목 받침대나 쿠션으로도 쓸 수 있습니다.',
+      meta: [['Date', '2025.11-2025.12'], ['Type', 'Fine Art Photo Book'], ['Team', '장지윤, 박소현'], ['Role', 'Photography, Book Printing & Binding'], ['Size', '200 × 140 × 50 mm'], ['Tools', 'Adobe Photoshop, Adobe Lightroom']],
+      media: [{ wall: 'sss', items: [['v1', .8, 'v'], ['v2', .8, 'v']] }],
+      sections: [
+        { h: 'Inner Pages', text: [], media: [{ pages: 'sssp', ar: 1.4025, cols: 2, keys: ['p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17', 'p18', 'p19', 'p20', 'p21', 'p22', 'p23', 'p24', 'p25', 'p26', 'p27', 'p28', 'p29', 'p30', 'p31', 'p32', 'p33', 'p34', 'p35', 'p36'] }, { wall: 'sss', items: [['ph1', .8], ['ph2', .8], ['ph3', .8]] }] },
+        { h: 'Photographs', text: [], media: [{ roll: 'sssp', h: 130, keys: ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'f9', 'f10', 'f11', 'f12', 'f13', 'f14', 'f15', 'f16', 'f17', 'f18', 'f19', 'f20', 'f21', 'f22', 'f23', 'f24', 'f25', 'f26', 'f27', 'f28', 'f29', 'f30', 'f31'], r: {'f1': 0.7727, 'f2': 0.7727, 'f3': 1.2942, 'f4': 0.7727, 'f5': 1.2937, 'f6': 1.2937, 'f7': 1.2938, 'f8': 1.2942, 'f9': 0.7729, 'f10': 0.7729, 'f11': 1.294, 'f12': 1.2943, 'f13': 1.2943, 'f14': 1.294, 'f15': 0.7726, 'f16': 0.7727, 'f17': 0.773, 'f18': 1.294, 'f19': 0.7728, 'f20': 1.2944, 'f21': 0.7727, 'f22': 0.7729, 'f23': 1.2942, 'f24': 0.7726, 'f25': 1.2943, 'f26': 0.7728, 'f27': 0.7726, 'f28': 0.7727, 'f29': 0.7726, 'f30': 1.294, 'f31': 0.7727} }] },
+      ] },
+    // Posters: one section each; { wall } lays images and motion posters side by side at one height (media/pst-<key>…)
+    { slug: 'poster', cat: 'editorial', name: 'Poster',
+      sections: [
+        { h: 'Studio FWB Guest Lecture', text: ['2026 포트폴리오 수업의 연사초청 특강을 위한 포스터입니다. 스튜디오 이름 FWB의 약자에서 출발해 친구끼리 서로 손을 맞잡은 모습을 담았습니다. 스튜디오 공식 사이트에 들어가면 가지 이모티콘이 나타나는 데서 착안해 보라색을 키컬러로 사용했습니다.'], meta: [['Date', '2026.11'], ['Type', 'Lecture Poster'], ['Team', 'Personal Project'], ['Client', 'Professor Bon Hae Koo (Portfolio Production - Exploring Career Paths 2)'], ['Tools', 'Higgsfield, Adobe After Effects, Adobe Illustrator']], media: [{ sel: 'pst', items: [['fwb2', .8, 'v'], ['fwb1', .7071]] }] },
+        { h: 'Lee So Hyun Guest Lecture', text: ['2026 포트폴리오 수업의 연사초청 특강을 위한 포스터입니다. 연사 이소현 님이 당근에 재직 중인 점에서 출발해 당근 모양의 입체 포스터를 만들었습니다. 일반 종이 포스터는 당근을 위에서 바라본 모습이 떠오르는 타이포를 골랐고, 라인에서 일한 이력도 담아 선이 살아 있는 글자꼴을 사용했습니다.'], meta: [['Date', '2026.10'], ['Type', 'Lecture Poster'], ['Team', 'Personal Project'], ['Client', 'Professor Bon Hae Koo (Portfolio Production - Exploring Career Paths)'], ['Tools', 'ChatGPT, Adobe Illustrator']], media: [{ sel: 'pst', items: [['lsh1', .8], ['lsh2', .7073]] }] },
+        { h: '2025 Hongik Taekwondo Recruitment', text: ['홍익태권 61기 신입 부원 모집 포스터입니다. 태권도를 하는 모습과 사과의 형태에서 착안했습니다.'], meta: [['Date', '2025.07'], ['Type', 'Event Poster'], ['Team', 'Personal Project'], ['Client', 'Hongik Taekwondo (61st Member Recruitment)'], ['Tools', 'Adobe Photoshop']], media: [{ sel: 'pst', items: [['rec1', .8], ['rec2', .8]] }] },
+        { h: '2025 Hongik Taekwondo Demonstration', text: ['홍익태권 2025 연무시범 포스터입니다. 연무시범 속 동작을 영상으로 표현하고 모노톤을 사용해 차분하지만 강한 태권도의 모습을 담았습니다.'], meta: [['Date', '2025.04'], ['Type', 'Event Poster'], ['Team', 'Personal Project'], ['Client', 'Hongik Taekwondo (2025 Demonstration)'], ['Tools', 'Adobe After Effects, Adobe Illustrator']], media: [{ sel: 'pst', items: [['tkd1', .8, 'v']] }] },
+        { h: '2024 Hongik Taekwondo Recruitment', text: ['홍익태권 60기 신입 부원 모집 포스터입니다. 기존 부원들의 훈련 사진으로 태권도부를 알리고, 강인한 태권도의 모습을 표현했습니다.'], meta: [['Date', '2024.02'], ['Type', 'Event Poster'], ['Team', 'Personal Project'], ['Client', 'Hongik Taekwondo (60th Member Recruitment)'], ['Tools', 'Adobe Photoshop']], media: [{ sel: 'pst', items: [['rec0', .711]] }] },
+      ] },
+    { slug: 'club-annual-zine', cat: 'editorial', name: 'Club Annual Zine',
+      sections: [
+        { h: '2024 Hongik Taekwondo Annual', text: ['홍익대학교 태권도 동아리 홍익태권의 2024년 한 해를 담은 회지입니다. 55기부터 60기까지 부원들의 프로필과 Q&A, 훈련과 대회, 행사 사진을 엮어 스프링 제본으로 만들었습니다. 편집, 디자인, 사진을 모두 맡았습니다.'], meta: [['Date', '2024.12-2025.02'], ['Type', 'Club Yearbook'], ['Team', 'Personal Project'], ['Client', 'Hongik Taekwondo'], ['Tools', 'Adobe InDesign, Adobe Photoshop, Adobe Lightroom']],
+          media: ['zine-p2.jpg', { book: 'zbook', n: 192, par: .553 }] },
+        { h: '2023 Hongik Taekwondo Annual', text: ['2023년 홍익태권 회지입니다. 55기부터 59기까지 부원들의 이야기를 담았습니다. 편집, 디자인, 사진을 모두 맡았습니다.'], meta: [['Date', '2024.01-2024.02'], ['Type', 'Club Yearbook'], ['Team', 'Personal Project'], ['Client', 'Hongik Taekwondo'], ['Tools', 'Adobe InDesign, Adobe Illustrator, Adobe Photoshop, Adobe Lightroom']], media: [{ wall: 'zine', h: 400, items: [['c23', 1.4228]] }] },
+      ] },
   ];
   // Pale page colours for the projects whose pages aren't designed yet (taken from each circle)
   const TINT = { nokkin: '#BCE2D9', 'wow-gum': '#E9E5E5', kkakda: '#FBF0EC', gwanghapseong: '#D9D7D0', profile: '#EAE7E3', event: '#DCDCDF', snap: '#E5E0D5', sss: '#DCDBD8', poster: '#F7F1B3', 'club-annual-zine': '#E3E4E3' };
   // English for each project page (the switch at the bottom right); names of people stay as written
   const EN = {
+    'club-annual-zine': { sections: [['The 2024 annual of Hongik Taekwondo, the taekwondo club of Hongik University. Profiles and Q&As of members from the 55th to the 60th class, along with photos of training, competitions and events, bound into a spiral-bound book. I edited, designed and photographed it.'], ['The 2023 annual of Hongik Taekwondo, telling the stories of members from the 55th to the 59th class. I edited, designed and photographed it.']] },
+    poster: { sections: [['A poster for a guest lecture in the 2026 Portfolio Production class. Starting from what the studio’s name FWB stands for, it shows friends holding each other’s hands. Purple is the key colour, taken from the eggplant emoji that appears on the studio’s official website.'], ['A poster for a guest lecture in the 2026 Portfolio Production class. The speaker, Lee So Hyun, works at Daangn (Karrot), so the poster was made as a three-dimensional carrot. For the flat paper poster, the type was chosen to recall a carrot seen from above, and to reflect the speaker’s time at LINE, the letters are built from lines.'], ['A recruitment poster for Hongik Taekwondo’s 61st members, inspired by taekwondo movements and the shape of an apple.'], ['A poster for Hongik Taekwondo’s 2025 demonstration. The movements of the demonstration are shown in motion, and a monotone palette brings out taekwondo that is calm yet strong.'], ['A recruitment poster for Hongik Taekwondo’s 60th members. Training photos of current members introduce the club and show the strength of taekwondo.']] },
     nokkin: { text: 'After a cup of tea, the wet leaves or tea bag have to be thrown away. NOKKIN is a tea paper brand made to take away that hassle. Tea paper is tea as thin as paper, melted into water to drink. Open the package and drop in one sheet of the main tea that suits the time of day. For more aroma, tear off a piece of the sub tea that fits the day’s mood. Norwegian folklore tells of ‘Nøkken’, a water spirit that appears by the water as a white horse. NOKKIN draws this white horse as a guide that leads you to rest in everyday life. The way tea paper spreads as it melts is captured in watercolor graphics. In the exhibition space, a small pond with floating water lilies brings the waterside where the white horse wanders into the room.',
       sections: [
         ['The curves come from the tail of the white horse in Norwegian folklore and the ripples on the water. To carry the tale’s mysterious mood, these curves shape a serif alphabet. On top of it, the lower strokes of the two Ks side by side were refined to flow like ripples, completing the ‘NOKKIN’ logo.'],
@@ -856,6 +945,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
         ['Picto’s stretchable board is a communication tool that helps children express their thoughts and feelings more easily and freely. By letting them show feelings and experiences that are hard to put into words through drawing and play, it helps parent and child share their days and start talking naturally.', 'The board takes its shape from the Picto symbol, its right side curving inward. Its round, puffy form gives it a soft, squishy impression that children can approach comfortably.'],
         ['A logo film that starts from the idea that a child’s feelings never settle into one shape. With each emotion word, ‘DOWN’, ‘COZY’, ‘EXCITED’ and ‘NERVOUS’, a translucent slime form stretches, squashes and changes. In the end the changing form becomes the Picto symbol, showing the brand’s role in discovering and recording many kinds of feelings. Bright lime green, a squishy texture and rhythmic motion carry Picto’s friendly, flexible image.'],
       ] },
+    sss: { text: '〈SSS : Sudden Sidi Sleepers〉 is an homage to Sophie Calle’s 〈The Sleepers〉 (1979), recording seven visual design students who suddenly fell asleep while working through the night. In studio 717 on the 7th floor of Hongmun Hall, sleep that came at the end of exhaustion was photographed as it was, without staging, followed by interviews about sleep hours, sleepiness and why they stay up working. The result is a book with a soft, cushion-like cover, its pages folded as an accordion to show sleep that stretches on and keeps returning. Small enough to hold, the book also works as a wrist rest or a little cushion at the desk.' },
     'double-a': { text: 'A brand photo series that shows the lightness and versatility of Double A paper by layering the supple movement of paper with a dancer’s body. Paper and human silhouettes are staged to flow as one, and the brand’s key color, blue, sharpens Double A’s vivid image.' },
     'wow-gum': { text: 'Under the slogan ‘POP THE REALITY’, this Wow Gum brand photo project captures the free, playful feeling of chewing and blowing bubble gum. Going beyond the old focus on flavor and color, it uses kitschy styling, vivid colors and a girlish fantasy mood to picture ‘bubble gum more fun than you can imagine’, turning Wow Gum from a childhood memory into an emotional icon to enjoy today.' },
     kkakda: { name: 'To Peel', text: '〈To Peel〉 is a photo and video project that begins with the question, ‘What can we call an apple?’ Through a real apple, an apple-shaped pencil sharpener, peeled skin and letters made from that peel, it follows how the idea of an apple shifts with form and function, time and language. Opening and closing with ‘This is not an apple,’ it explores the gap between what we see and what we name.' },
@@ -865,7 +955,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     'my-lovely-liar': { text: 'A fictional teaser that recomposes scenes from the drama 〈My Lovely Liar〉. Centered on the contrast between Mok Sol-hee, who can tell when people lie, and Kim Do-ha, who hides who he is, it compresses their introductions, their meeting and the start of their romance into 45 seconds. Scenes are linked by key lines, with typography timed to each character change and pink accents, capturing a show where mystery and romantic comedy live side by side.' },
   };
   // Korean words in the project facts (clients, events); people's names are left as they are
-  const META_EN = [['(로고 : ', '(Logo: '], ['홍익태권', 'Hongik Taekwondo'], ['전국태권도동아리연합대회', 'National Taekwondo Club Championship'], ['연무시범', 'Demonstration'], ['회지', 'Yearbook']];
+  const META_EN = [['60기 모집', '60th Member Recruitment'], ['61기 모집', '61st Member Recruitment'], ['구본혜 교수님', 'Professor Bon Hae Koo'], ['사진 촬영, 책 인쇄·제본', 'Photography, Book Printing & Binding'], ['(로고 : ', '(Logo: '], ['(표지 : ', '(Cover: '], ['홍익태권', 'Hongik Taekwondo'], ['전국태권도동아리연합대회', 'National Taekwondo Club Championship'], ['연무시범', 'Demonstration'], ['회지', 'Yearbook']];
   const metaEn = v => META_EN.reduce((t, [k, e]) => t.split(k).join(e), v);
   const both = (ko, en, tag = 'span') => en == null || en === ko ? (tag === 'span' ? esc(ko) : `<${tag}>${esc(ko)}</${tag}>`) : `<${tag} class="l-ko">${esc(ko)}</${tag}><${tag} class="l-en">${esc(en)}</${tag}>`;
   const BY = Object.fromEntries(PROJECTS.map(p => [p.slug, p]));
@@ -925,6 +1015,23 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
   // Media: an image file name, { row } for images side by side (hold: a grey block for images still to come), { src, w } for a narrower image, or { yt } for a YouTube film, { video } for a file in media/, { spin } for keyrings turning in 3D
   // Justified rows of photos that open large (NOKKIN Exhibition): media/<ph>-<key>-s.jpg, opened media/<ph>-<key>.jpg
   const flowHTML = (ph, keys, rat, h) => `<div class="d-flow fill" data-photos="${ph}" data-tour="${keys.join(' ')}"${h ? ` style="--fh:${h}px"` : ''}>${keys.map(n => `<button type="button" data-zoom="${n}" data-r="${rat[n]}" style="--r:${rat[n]}" aria-label="사진 크게 보기"><img src="media/${ph}-${n}-s.jpg" alt="" loading="lazy"></button>`).join('')}</div>`;
+  // { wall: prefix, items: [[key, ratio, 'v' for a looping video], ...] } posters in one row at the same height; images open large, videos open in the film box
+  const wallHTML = m => `<div class="d-flow fill d-wall" data-photos="${m.wall}" data-tour="${m.items.filter(i => !i[2]).map(i => i[0]).join(' ')}" style="--fh:${m.h || 400}px${m.w ? `; width:${m.w}` : ''}">${m.items.map(([k, r, v]) => v
+    ? `<div class="film" style="--r:${r}; aspect-ratio:${r}"><video data-auto data-silent muted playsinline loop preload="metadata" poster="media/${m.wall}-${k}-poster.jpg"><source src="media/${m.wall}-${k}.mp4" type="video/mp4"></video></div>`
+    : `<button type="button" data-zoom="${k}" data-r="${r}" style="--r:${r}" aria-label="포스터 크게 보기"><img src="media/${m.wall}-${k}-s.jpg" alt="" loading="lazy"></button>`).join('')}</div>`;
+  // Bundled photos (PACKED) get their thumbnail from the bundle; others load media/<ph>-<key>-s.jpg
+  const thumb = (ph, n) => PACKED.has(ph) ? `<img data-pk="${n}" alt="">` : `<img src="media/${ph}-${n}-s.jpg" alt="" loading="lazy">`;
+  // { roll: ph, keys, r: { key: ratio }, h } mixed photos in justified rows; { pages: ph, keys, ar, cols } book spreads in columns (SSS)
+  const rollHTML = m => `<div class="d-flow d-roll" data-photos="${m.roll}" data-tour="${m.keys.join(' ')}" style="--h:${m.h || 160}px">${m.keys.map(n => `<button type="button" data-zoom="${n}" data-r="${m.r[n]}" style="--r:${m.r[n]}" aria-label="사진 크게 보기">${thumb(m.roll, n)}</button>`).join('')}</div>`;
+  // { book: prefix, n: pages, par: page width / height } a book to leaf through (Club Annual Zine); pages are bundled in media/<prefix>-*.wasm, indexed by media/<prefix>.json
+  const arrowL = '<svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2 2 10l8 8"/></svg>', arrowR = '<svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 2 8 8-8 8"/></svg>';
+  const bookHTML = m => `<div class="fb" data-book="${m.book}" data-n="${m.n}" style="--par:${m.par}"><div class="fb-book"><div class="fb-pg fb-l blank"><img alt=""></div><div class="fb-pg fb-r blank"><img alt=""></div><div class="fb-leaf"><div class="fb-face fb-front"><img alt=""></div><div class="fb-face fb-back"><img alt=""></div></div><button type="button" class="fb-hit" data-fb="-1" aria-label="이전 장"></button><button type="button" class="fb-hit" data-fb="1" aria-label="다음 장"></button></div><div class="fb-bar"><button type="button" data-fb="-1" aria-label="이전 장">${arrowL}</button><input type="range" min="0" max="${Math.floor(m.n / 2)}" value="0" aria-label="쪽 고르기"><span class="fb-count"></span><button type="button" data-fb="1" aria-label="다음 장">${arrowR}</button><button type="button" class="fb-size" aria-label="크게 보기">Full view</button></div></div>`;
+  const pagesHTML = m => `<div class="sp" data-photos="${m.pages}" data-ar="${m.ar}" data-tour="${m.keys.join(' ')}" style="--ar:${m.ar}"><div class="sp-stage"><button type="button" class="sp-big" data-zoom="${m.keys[0]}" aria-label="펼침면 크게 보기"><img data-pk="${m.keys[0]}" alt=""></button><button type="button" class="sp-go" data-go="-1" aria-label="이전 펼침면"><svg viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 4 4 24l14 20"/></svg></button><button type="button" class="sp-go" data-go="1" aria-label="다음 펼침면"><svg viewBox="0 0 24 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 4 14 20L6 44"/></svg></button><span class="sp-count">1 / ${m.keys.length}</span></div><div class="sp-row" role="group" aria-label="펼침면 고르기">${m.keys.map((n, i) => `<button type="button" data-sp="${n}" aria-pressed="${i === 0}" aria-label="${i + 1}번째 펼침면">${thumb(m.pages, n)}</button>`).join('')}</div></div>`;
+  // { sel: prefix, items: [[key, ratio, 'v' for a looping video], ...] } one poster big (all posters the same size), the others small in a row underneath to pick
+  const selItem = (ph, k, v) => v
+    ? `<div class="film"><video data-auto data-silent muted playsinline loop preload="metadata" poster="media/${ph}-${k}-poster.jpg"><source src="media/${ph}-${k}.mp4" type="video/mp4"></video></div>`
+    : `<img src="media/${ph}-${k}.jpg" alt="" decoding="async">`;
+  const selHTML = m => `<div class="psel" style="--ar:${m.ar || '4 / 5'}; --w:${m.w || '62%'}"><div class="psel-stage">${selItem(m.sel, m.items[0][0], m.items[0][2])}</div>${m.items.length > 1 ? `<div class="psel-row" role="group" aria-label="포스터 고르기">${m.items.map(([k, r, v], i) => `<button type="button" data-psel="${k}" data-ph="${m.sel}"${v ? ' data-v' : ''} aria-pressed="${i === 0}" style="--r:${r}" aria-label="${i + 1}"><img src="media/${m.sel}-${k}${v ? '-poster' : '-s'}.jpg" alt="" loading="lazy">${v ? '<span class="psel-play" aria-hidden="true"></span>' : ''}</button>`).join('')}</div>` : ''}</div>`;
   const pickHTML = m => {
     const k = i => `${m.shots}-${i}`, nums = Array.from({ length: m.n }, (_, i) => i + 1);
     const vars = [['--ar', m.ar], ['--w', m.w], ['--pw', m.pw], ['--cols', m.cols || m.n], ['--pcols', m.pcols], ['--tw', m.tw], ['--ptw', m.ptw]].filter(([, v]) => v).map(([n, v]) => `${n}:${v}`).join('; ');
@@ -950,12 +1057,17 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     if (m.swatch) return swatchHTML(m.swatch);
     if (m.typer) return typerHTML(m.logo, m.typer);
     if (m.flow) return flowHTML(m.flow, m.keys, m.r, m.h);
+    if (m.wall) return wallHTML(m);
+    if (m.sel) return selHTML(m);
+    if (m.roll) return rollHTML(m);
+    if (m.pages) return pagesHTML(m);
+    if (m.book) return bookHTML(m);
     if (m.spin) return `<div class="spin3d" data-keys="${m.spin.join(' ')}" aria-label="키링을 끌어서 돌려 볼 수 있어요"><div class="key3d"><img class="front" src="media/key-${m.spin[0]}.jpg" alt="" draggable="false"><img class="back" src="media/key-${m.spin[1 % m.spin.length]}.jpg" alt="" draggable="false"></div></div>`;
     return '';
   }).join('');
   // Big photo sets ship as a few bundles (src/pack.py) to stay under the host's file limit;
   // each photo is sliced out into a blob URL the first time it is needed
-  const PACKED = new Set(['event', 'snap']);
+  const PACKED = new Set(['event', 'snap', 'sssp']);
   const packs = {}, blobs = {};
   const once = (key, make) => packs[key] ||= make();
   function photoURL(ph, key, small) {
@@ -985,8 +1097,8 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     // Several shoots on one page (Profile): each its own date/client beside its own zoomable grid
     if (p.sets) return detailShell(p, bg, fg, p.sets.map(t => `${t.meta ? `<div class="d-text only-meta">${metaHTML(t.meta)}</div>` : ''}<div class="d-media">${t.flow ? flowOf(p.photos, t.grid, t.flow) : gridOf(p.photos, t.grid, t.ar, t.cols || 7)}</div>`));
     // a section is wrapped so phones can show heading, work, then words; on wide screens the wrapper is invisible to the grid
-    const rows = [`<div class="d-text">${intro}</div>${media ? `<div class="d-media${p.mspan ? ' span2' : ''}"${p.gap != null ? ` style="gap:${p.gap}px"` : ''}>${media}</div>` : ''}`]
-      .concat((p.sections || []).map((s, i) => `<section class="d-sec"><div class="d-text"><h2>${esc(s.h)}</h2>${textHTML(s.text, EN[p.slug]?.sections?.[i])}</div>${p.mspan && !s.media.length ? '' : `<div class="d-media">${imgs(s.media)}</div>`}</section>`));
+    const rows = (p.text || !p.sections ? [`<div class="d-text">${intro}</div>${media ? `<div class="d-media${p.mspan ? ' span2' : ''}"${p.gap != null ? ` style="gap:${p.gap}px"` : ''}>${media}</div>` : ''}`] : [])
+      .concat((p.sections || []).map((s, i) => `<section class="d-sec"><div class="d-text"><h2>${esc(s.h)}</h2>${textHTML(s.text, EN[p.slug]?.sections?.[i])}${s.meta ? metaHTML(s.meta) : ''}</div>${p.mspan && !s.media.length ? '' : `<div class="d-media">${imgs(s.media)}</div>`}</section>`));
     return detailShell(p, bg, fg, rows);
   }
   function detailShell(p, bg, fg, rows) {
@@ -1350,6 +1462,17 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
       { duration: reduceMotion() ? 1 : 640, delay: 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
     if (cap) cap.textContent = b.dataset.name;
   });
+  // ---------- Poster: a small poster pressed takes the big place ----------
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-psel]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    const wrap = b.closest('.psel'), stage = $('.psel-stage', wrap);
+    $$('[data-psel]', wrap).forEach(x => x.setAttribute('aria-pressed', x === b));
+    [...stage.children].forEach(old => { $('video', old)?.pause(); old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduceMotion() ? 1 : 260, fill: 'forwards' }).finished.then(() => old.remove()); });
+    stage.insertAdjacentHTML('beforeend', selItem(b.dataset.ph, b.dataset.psel, b.hasAttribute('data-v')));
+    const el = stage.lastElementChild, v = $('video', el);
+    if (v) { v.muted = true; v.play().catch(() => {}); }
+    el.animate([{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: reduceMotion() ? 1 : 520, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+  });
   // ---------- NOKKIN: colour chips copy their HEX ----------
   document.addEventListener('click', e => {
     const b = e.target.closest('.sw[data-hex]'); if (!b) return;
@@ -1522,6 +1645,78 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     // fetch the neighbours early so stepping is instant
     [1, -1].forEach(d => photoURL(ph, tour[(at + d + tour.length) % tour.length]).then(u => { new Image().src = u; }));
   };
+  // Book spreads (SSS): a big spread above, a strip of small ones to pick from; the big one opens in the lightbox
+  const spShow = (sp, key) => {
+    const keys = sp.dataset.tour.split(' '), big = $('.sp-big', sp), img = $('img', big), i = keys.indexOf(key);
+    big.dataset.zoom = key; $('.sp-count', sp).textContent = `${i + 1} / ${keys.length}`;
+    photoURL(sp.dataset.photos, key, true).then(u => { if (big.dataset.zoom === key) img.src = u; });
+    $$('[data-sp]', sp).forEach(b => b.setAttribute('aria-pressed', b.dataset.sp === key));
+    const row = $('.sp-row', sp), t = $(`[data-sp="${key}"]`, sp);
+    row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.sp [data-sp], .sp [data-go]'); if (!b) return;
+    const sp = b.closest('.sp'), keys = sp.dataset.tour.split(' ');
+    spShow(sp, b.dataset.sp || keys[(keys.indexOf($('.sp-big', sp).dataset.zoom) + +b.dataset.go + keys.length) % keys.length]);
+  });
+  // ---------- Flipbook (Club Annual Zine) ----------
+  const bookIx = {}, bookBuf = {}, bookURLs = {};
+  const bookURL = (ph, i) => bookURLs[ph + i] ||= (bookIx[ph] ||= fetch(`media/${ph}.json`).then(r => r.json())).then(ix => {
+    const [file, at, len] = ix[i];
+    return (bookBuf[file] ||= fetch(`media/${file}`).then(r => r.arrayBuffer())).then(buf => URL.createObjectURL(new Blob([buf.slice(at, at + len)], { type: 'image/webp' })));
+  });
+  // spread s shows pages 2s (left) and 2s + 1 (right); spread 0 is the cover alone on the right
+  const fbSet = (fb, el, i) => {
+    const n = +fb.dataset.n, img = $('img', el), on = i >= 1 && i <= n;
+    el.classList.toggle('blank', !on); el.dataset.pg = on ? i : '';
+    if (on) bookURL(fb.dataset.book, i).then(u => { if (el.dataset.pg == i) img.src = u; }); else img.src = 'data:,';
+  };
+  const fbShow = (fb, s) => {
+    const n = +fb.dataset.n; fb.dataset.s = s;
+    fbSet(fb, $('.fb-l', fb), 2 * s); fbSet(fb, $('.fb-r', fb), 2 * s + 1);
+    const a = Math.max(1, 2 * s), b = Math.min(n, 2 * s + 1);
+    $('.fb-count', fb).textContent = a === b ? `${a} / ${n}` : `${a}–${b} / ${n}`;
+    $('input', fb).value = s;
+    for (let k = 2 * s - 3; k <= 2 * s + 4; k++) if (k >= 1 && k <= n) bookURL(fb.dataset.book, k);
+  };
+  const fbInit = fb => { if (!fb.dataset.s) fbShow(fb, 0); };
+  const fbTurn = (fb, d) => {
+    const s = +fb.dataset.s, max = Math.floor(+fb.dataset.n / 2), t = s + d;
+    if (fb.dataset.busy || t < 0 || t > max) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return fbShow(fb, t);
+    fb.dataset.busy = 1;
+    const leaf = $('.fb-leaf', fb), front = $('.fb-front', leaf), back = $('.fb-back', leaf);
+    leaf.className = `fb-leaf ${d > 0 ? 'r' : 'l'}`;
+    // the leaf carries the page being turned on its front and the page it reveals on its back
+    if (d > 0) { fbSet(fb, front, 2 * s + 1); fbSet(fb, back, 2 * t); fbSet(fb, $('.fb-r', fb), 2 * t + 1); }
+    else { fbSet(fb, front, 2 * s); fbSet(fb, back, 2 * t + 1); fbSet(fb, $('.fb-l', fb), 2 * t); }
+    leaf.style.display = 'block';
+    leaf.animate([{ transform: 'rotateY(0deg)' }, { transform: `rotateY(${d > 0 ? -180 : 180}deg)` }], { duration: 720, easing: 'cubic-bezier(.45,.05,.25,1)' }).finished.then(() => {
+      fbShow(fb, t); leaf.style.display = 'none'; delete fb.dataset.busy;
+    });
+  };
+  const fbSize = (fb, big) => { fb.classList.toggle('big', big); $('.fb-size', fb).textContent = big ? 'Close' : 'Full view'; };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.fb [data-fb], .fb .fb-size'); if (!b) return;
+    const fb = b.closest('.fb');
+    if (b.classList.contains('fb-size')) fbSize(fb, !fb.classList.contains('big')); else fbTurn(fb, +b.dataset.fb);
+  });
+  document.addEventListener('input', e => { const fb = e.target.closest('.fb'); if (fb && e.target.type === 'range' && !fb.dataset.busy) fbShow(fb, +e.target.value); });
+  addEventListener('keydown', e => {
+    const fb = $('.view:not([hidden]) .fb'); if (!fb || !box.hidden) return;
+    if (/input|textarea/i.test(e.target.tagName) && e.target.type !== 'range') return;
+    if (e.key === 'Escape' && fb.classList.contains('big')) fbSize(fb, false);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const r = fb.getBoundingClientRect();
+      if (fb.classList.contains('big') || r.bottom > 0 && r.top < innerHeight) { e.preventDefault(); fbTurn(fb, e.key === 'ArrowRight' ? 1 : -1); }
+    }
+  });
+  // swipe on touch screens
+  document.addEventListener('pointerdown', e => {
+    const bk = e.target.closest('.fb-book'); if (!bk || e.pointerType === 'mouse') return;
+    const x0 = e.clientX;
+    addEventListener('pointerup', ev => { const dx = ev.clientX - x0; if (Math.abs(dx) > 40) fbTurn(bk.closest('.fb'), dx < 0 ? 1 : -1); }, { once: true });
+  });
   const closeBox = () => { box.hidden = true; };
   document.addEventListener('click', e => {
     const z = e.target.closest('[data-zoom]');
@@ -1530,6 +1725,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
       rats = Object.fromEntries($$('[data-r]', g).map(b => [b.dataset.zoom, +b.dataset.r]));
       box.style.setProperty('--shade', getComputedStyle(g).getPropertyValue('--pbg'));
       const ar = +g.dataset.ar || .8; box.classList.toggle('wide', ar > 1); box.style.setProperty('--arn', ar);
+      box.classList.toggle('exact', g.classList.contains('d-wall'));
       box.hidden = false; showAt(tour.indexOf(z.dataset.zoom)); return;
     }
     if (box.hidden) return;
@@ -1719,6 +1915,8 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     window.scrollTo(0, 0);
     startFilms(views[v]);
     fillPacked(views[v]);
+    $$('.fb.big').forEach(fb => fbSize(fb, false));
+    $$('.fb', views[v]).forEach(fbInit);
     syncTop();
     music.route(v);
   }

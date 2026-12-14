@@ -354,6 +354,14 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
 .wear-bands img { width: 100%; height: auto; }
 .wear-arm { position: relative; aspect-ratio: 735 / 982; }
 .wear-arm img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.vpick { display: grid; gap: 22px; }
+.vpick-row { display: flex; justify-content: center; gap: 14px; }
+.vpick-row button { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 8px; font-family: var(--en); font-size: 13px; width: min(180px, 40%); }
+.vpick-row img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; opacity: .55; transition: transform .45s var(--spring), opacity .3s; }
+.vpick-row button:hover img { transform: scale(1.05) rotate(-1.5deg); opacity: .85; }
+.vpick-row button[aria-pressed="true"] img { opacity: 1; }
+.vpick-row button[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 4px; }
+.vpick-row button:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
 .emo { display: grid; gap: 26px; }
 .emo-big { position: relative; aspect-ratio: 730 / 545; display: grid; place-items: center; }
 .emo-big img { position: absolute; inset: 0; margin: auto; max-width: 74%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
@@ -813,7 +821,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     { slug: 'lunas-coffee-chat', cat: 'video', name: 'Luna’s Coffee Chat', bg: '#54C3F1',
       text: '룬아의 커피챗은 넥스트 디자인 스쿨에서 다양한 분야의 사람들을 만나 일과 커리어에 관한 이야기를 나누는 유튜브 인터뷰 콘텐츠입니다. 각자의 일을 시작한 계기와 커리어를 만들어온 과정, 일에 대한 생각을 편안한 대화로 전합니다.',
       meta: [['Date', '2026.10'], ['Type', 'YouTube Interview Series'], ['Team', 'Internship Project (로고 : 강혜민)'], ['Tools', 'Adobe Premiere Pro, Adobe After Effects, ChatGPT']],
-      media: [{ video: 'luna' }] },
+      media: [{ pick: [['luna-sky', 'Sky'], ['luna-green', 'Green']] }] },
     { slug: 'my-lovely-liar', cat: 'video', name: 'My Lovely Liar', bg: '#E9DBE5',
       text: '드라마 〈소용없어 거짓말〉의 기존 장면을 재구성한 가상 티저 영상입니다. 거짓말을 구별하는 목솔희와 정체를 숨긴 김도하의 대비를 중심으로, 두 인물의 소개부터 만남과 로맨스의 시작까지 45초 안에 압축했습니다. 주요 대사를 중심으로 장면을 연결하고, 인물 전환에 맞춘 타이포그래피와 핑크 포인트 컬러를 활용해 미스터리와 로맨틱 코미디가 공존하는 작품의 분위기를 담았습니다.',
       meta: [['Date', '2023.08'], ['Type', 'Drama Spec Teaser'], ['Team', 'Personal Project'], ['Tools', 'Adobe Premiere Pro, Adobe After Effects, Adobe Illustrator, Adobe Photoshop']],
@@ -932,6 +940,8 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     if (m.yt) return `<div class="film" data-yt="${m.yt}"${m.auto === false ? ' data-wait' : ''}></div>`;
     if (m.video) return `<div class="film"${m.ar ? ` style="aspect-ratio:${m.ar}"` : ''}><video ${m.near ? 'data-near' : 'data-auto'} playsinline loop preload="${m.near ? 'none' : 'metadata'}"${m.silent ? ' data-silent muted' : ''}${m.poster ? ` poster="media/${m.poster}"` : ''}><source src="media/${m.video}.mp4" type="video/mp4">${m.mp4only ? '' : `<source src="media/${m.video}.webm" type="video/webm">`}</video></div>`;
     if (m.wear) return `<div class="wear"><div class="wear-bands" role="group" aria-label="팔찌 색 고르기">${m.wear.map(([b, a, l], i) => `<button type="button" data-arm="${a}" aria-pressed="${i === 0}" aria-label="${l}"><img src="media/picto-bandbtn-${b}.webp" alt=""></button>`).join('')}</div><div class="wear-arm"><img src="media/picto-wrist-${m.wear[0][1]}.webp" alt="팔찌를 찬 아이 손"></div>${m.wear.map(([, a]) => `<link rel="prefetch" href="media/picto-wrist-${a}.webp">`).join('')}</div>`;
+    // { pick: [[file, label], ...] } one film with small versions below to switch between
+    if (Array.isArray(m.pick)) return `<div class="vpick"><div class="film" style="aspect-ratio:16 / 9"><video data-auto playsinline loop preload="metadata" poster="media/${m.pick[0][0]}-poster.jpg"><source src="media/${m.pick[0][0]}.mp4" type="video/mp4"></video></div><div class="vpick-row" role="group" aria-label="영상 버전 고르기">${m.pick.map(([k, l], i) => `<button type="button" data-vpick="${k}" aria-pressed="${i === 0}"><img src="media/${k}-s.jpg" alt=""><span>${l}</span></button>`).join('')}</div></div>`;
     if (m.emo) return `<div class="emo"><div class="emo-big"><img src="media/emo-${m.emo[0][0]}.png" alt="${m.emo[0][1]}"></div><div class="emo-row" role="group" aria-label="감정 그래픽">${m.emo.map(([k, l], i) => `<button type="button" data-emo="${k}" aria-pressed="${i === 0}"><img src="media/emo-${k}-s.png" alt=""><span>${l}</span></button>`).join('')}</div></div>`;
     if (m.turn) return `<div class="turn"><div class="turn-stage" data-key="${m.turn[0]}" aria-label="키링을 끌어서 돌려 볼 수 있어요"><img src="media/turn-${m.turn[0]}.webp" alt="" draggable="false"><canvas width="600" height="600"></canvas></div>${m.turn.length > 1 ? `<div class="turn-row" role="group" aria-label="키링 고르기">${m.turn.map((k, i) => `<button type="button" data-turn="${k}" aria-pressed="${i === 0}" aria-label="${k} 키링"><img src="media/turn-${k}.webp" alt=""></button>`).join('')}</div>` : ''}</div>`;
     if (m.model) return `<model-viewer class="key-model" src="media/${m.model}" poster="media/${m.poster}" alt="Mevvment 키링 3D" loading="lazy" auto-rotate auto-rotate-delay="0" rotation-per-second="40deg" camera-controls disable-zoom disable-pan interaction-prompt="none" camera-orbit="0deg 90deg 105%" min-camera-orbit="auto 90deg auto" max-camera-orbit="auto 90deg auto" environment-image="neutral" tone-mapping="neutral" exposure="1.3" shadow-intensity="0"></model-viewer>`;
@@ -1300,6 +1310,15 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
       }
       requestAnimationFrame(tick);
     })(lastT);
+  });
+
+  // ---------- Video versions (Luna's Coffee Chat): a small version below swaps the big film ----------
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-vpick]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    const wrap = b.closest('.vpick'), v = $('video', wrap), k = b.dataset.vpick, was = !v.paused;
+    $$('[data-vpick]', wrap).forEach(x => x.setAttribute('aria-pressed', x === b));
+    v.poster = `media/${k}-poster.jpg`; $('source', v).src = `media/${k}.mp4`; v.load();
+    if (was) v.play().catch(() => {});
   });
 
   // ---------- Picto: choosing an emotion turns the big graphic into it ----------

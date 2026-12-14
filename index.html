@@ -221,6 +221,9 @@ img, video, .cut, .chunk { -webkit-user-select: none; user-select: none; -webkit
 .d-row.hold { background: #C4C4C4; }
 .d-media .d-row img { aspect-ratio: var(--r); height: auto; object-fit: cover; }
 @media (min-width: 821px) { .d-media.span2 { grid-row: span 2; } }
+.d-cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 12px; align-items: start; }
+.d-cells > img { aspect-ratio: var(--r); object-fit: cover; }
+.d-cells .pick { gap: 12px; }
 .d-media .soon { width: min(100%, 420px); justify-self: center; }
 .d-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); background: color-mix(in srgb, var(--pbg) 40%, #fff); }
 .d-grid button { all: unset; display: block; aspect-ratio: var(--ar, .8); cursor: zoom-in; }
@@ -810,10 +813,10 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     { slug: 'hearts2house', cat: 'branding', name: 'Hearts2House', bg: '#B5DCFF',
       text: 'Hearts2House는 Hearts2Hearts의 세계관을 디저트로 풀어낸 가상의 F&B 브랜드입니다. 멤버들이 파자마 파티를 즐기는 아지트를 콘셉트로, S2 로고를 케이크로 재해석하고 침대와 베개, 말발굽을 모티프로 디저트와 패키지를 디자인했습니다. 곳곳에 행운의 상징과 메시지를 담아 팬들이 이를 찾아보는 재미까지 즐길 수 있도록 기획했습니다.',
       meta: [['Date', '2025.11-2025.12'], ['Type', 'Spec F&B Branding'], ['Team', 'Personal Project'], ['Tools', 'GPT, Claude, Higgsfield, Nano Banna, Kling AI, Seedance, Adobe Photoshop']],
-      media: [{ row: ['h2h-bed.jpg', 'h2h-choc.jpg'], r: '880 / 1168' }],
+      media: [{ cells: [{ shots: 'h2h-d', n: 2, ar: '4 / 5', w: '100%', pw: '100%', tw: '40px', ptw: '32px' }, { shots: 'h2h-h', n: 2, ar: '4 / 5', w: '100%', pw: '100%', tw: '40px', ptw: '32px' }, { shots: 'h2h-w', n: 2, ar: '4 / 5', w: '100%', pw: '100%', tw: '40px', ptw: '32px' }], r: '4 / 5' }],
       sections: [
         { h: 'Logo', text: ['Hearts2House의 로고는 Hearts2Hearts의 아이덴티티인 S2를 기반으로 디저트 브랜드에 맞게 재해석한 디자인입니다. S2 형태를 케이크로 확장하고, 상단의 촛불과 가운데가 갈라진 구조를 통해 파자마 파티와 ‘함께 나누는 디저트’를 상징했습니다. 또한 종이접기에서 착안한 가위로 오린 듯한 형태를 적용해, 동아리에서 직접 만든 듯한 손맛과 친밀한 분위기를 담았습니다.'], media: ['h2h-1c.jpg'] },
-        { h: 'Concept Photo', text: [], media: [{ shots: 'h2h-m', n: 4, ar: '4 / 5', w: '64%', pw: '86%', tw: '72px', ptw: '58px' }, 'h2h-3.jpg'] },
+        { h: 'Concept Photo', text: ['콘셉트에 맞게 멤버들이 파자마를 입고, 아주 커다란 디저트 앞에서 포즈를 취했습니다. 디저트를 실제보다 훨씬 크게 키워 비현실적인 느낌을 주고자 했습니다.'], media: [{ shots: 'h2h-m', n: 4, ar: '4 / 5', w: '64%', pw: '86%', tw: '72px', ptw: '58px' }, 'h2h-house.webp'] },
       ] },
     { slug: 'mevvment', cat: 'branding', name: 'Mevvment', bg: '#000000', fg: '#FFFFFF',
       text: 'MEVVMENT는 MEOVV를 exclusive, charismatic, seductive한 이미지로 포지셔닝한 가상의 앨범 프로젝트입니다. 사냥꾼을 테마로, 세상을 향해 시선을 곤두세우고 본능적으로 목표를 포착하는 모습을 담았습니다. 이름은 MEOVV와 Moment를 결합했으며, 앨범은 고양이의 사냥 대상인 물고기 형태의 키링으로 제작했습니다. 멤버별 상징색과 특징을 반영해 각 키링의 구성을 다르게 디자인했습니다.',
@@ -935,7 +938,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
         ['The brand film follows choosing and drinking tea paper. The everyday moments of making tea are filmed in live action, and the time the tea paper melts becomes a watercolor animation in which ‘NOKKIN’, the white horse, leads you to rest. Tea colors spreading in water serve as scene transitions, joining live action and animation seamlessly.'],
         ['Built on the brand story of ‘NOKKIN’, the white horse that leads you to rest in everyday life, the space hopes visitors feel as if they are lingering by the water for a moment while they look at the teas. To carry the quiet mood of a Nordic waterside, rippled glass blocks were stacked over a small pond to form the display stand. The moss along the pond runs up onto the stand, so the tea packages and cups look like part of the landscape. The wall sign is a single sheet of paper bearing the logo, hung from a metal rod to recall the thin, light form of tea paper.']] },
     hearts2house: { text: 'Hearts2House is a fictional F&B brand that turns the world of Hearts2Hearts into desserts. Built around a hideout where the members hold a pajama party, it reimagines the S2 logo as a cake and uses beds, pillows and horseshoes as motifs for the desserts and packaging. Lucky symbols and messages are hidden throughout, so fans can enjoy finding them.',
-      sections: [['The Hearts2House logo reinterprets S2, the identity of Hearts2Hearts, for a dessert brand. The S2 grows into a cake, and the candle on top and the split down the middle stand for the pajama party and ‘desserts made to share’. Inspired by paper folding, its shapes look cut out with scissors, giving it the warm, handmade feel of something friends made together.'], []] },
+      sections: [['The Hearts2House logo reinterprets S2, the identity of Hearts2Hearts, for a dessert brand. The S2 grows into a cake, and the candle on top and the split down the middle stand for the pajama party and ‘desserts made to share’. Inspired by paper folding, its shapes look cut out with scissors, giving it the warm, handmade feel of something friends made together.'], ['Dressed in pajamas to match the concept, the members pose in front of giant desserts. The desserts are scaled far beyond real life to give the photos a surreal feel.']] },
     mevvment: { text: 'MEVVMENT is a fictional album project that positions MEOVV with an exclusive, charismatic and seductive image. With the hunter as its theme, it captures the members keeping a sharp eye on the world and instinctively locking onto their target. The name joins MEOVV and Moment, and the album takes the form of fish keyrings, a cat’s prey. Each keyring is built differently to reflect each member’s color and character.' },
     picto: { text: 'Picto is a smart wearable service that shares a child’s situation and the context of their feelings during the care gap while parent and child are apart. The name joins ‘Pic’, for drawing and recording feelings like pictures, with ‘to’, the direction toward the parent. When they meet again and look back on the day together, the time apart becomes conversation and part of the family’s story.',
       sections: [
@@ -1041,6 +1044,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
   const typerHTML = (logo, glyphs) => `<div><img class="nk-logo" src="media/${logo}?v=3" alt="NOKKIN 로고와 그리드" loading="lazy"><div class="nk-type" data-glyphs="media/${glyphs}"><div class="nk-type-bar"><span>Type Tester</span><span class="hint">English only</span></div><label class="nk-type-box"><input type="text" maxlength="40" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="characters" enterkeyhint="done" aria-label="녹인 서체로 써 보기 (A–Z)"><svg aria-hidden="true"></svg></label></div></div>`;
   const imgs = list => list.map(m => {
     if (typeof m === 'string') return `<img src="media/${m}" alt="" loading="lazy" decoding="async">`;
+    if (m.cells) return `<div class="d-cells" style="--n:${m.cells.length}; --r:${m.r || 'auto'}">${imgs(m.cells)}</div>`;
     if (m.row) return `<div class="d-row${m.hold ? ' hold' : ''}${m.fit ? ' fit' : ''}" style="--n:${m.n || m.row.length}; --r:${m.r || 'auto'}${m.hold ? `; aspect-ratio:${m.hold}` : ''}">${m.row.map(f => `<img src="media/${f}" alt="" loading="lazy" decoding="async">`).join('')}</div>`;
     if (m.src) return `<img src="media/${m.src}" alt="" loading="lazy" decoding="async" style="width:${m.w}; justify-self:center">`;
     // The Artifact viewer can't embed YouTube, so there the film is a picture that opens it on YouTube

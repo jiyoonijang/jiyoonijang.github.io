@@ -927,7 +927,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
   const pickHTML = m => {
     const k = i => `${m.shots}-${i}`, nums = Array.from({ length: m.n }, (_, i) => i + 1);
     const vars = [['--ar', m.ar], ['--w', m.w], ['--pw', m.pw], ['--cols', m.cols || m.n], ['--pcols', m.pcols], ['--tw', m.tw], ['--ptw', m.ptw]].filter(([, v]) => v).map(([n, v]) => `${n}:${v}`).join('; ');
-    return `<div class="pick" style="${vars}"><div class="pick-stage"><img src="media/${k(1)}.webp" alt="${m.names ? m.names[0] : ''}" decoding="async"></div>${m.names ? `<p class="pick-cap">01 ${m.names[0]}</p>` : ''}<div class="pick-row" role="group">${nums.map(i => `<button type="button" data-shot="${k(i)}" data-name="${m.names ? `${String(i).padStart(2, '0')} ${m.names[i - 1]}` : ''}" aria-pressed="${i === 1}" aria-label="${m.names ? m.names[i - 1] : i}"><img src="media/${k(i)}-t.webp" alt="" loading="lazy"></button>`).join('')}${nums.slice(1).map(i => `<link rel="prefetch" href="media/${k(i)}.webp">`).join('')}</div></div>`;
+    return `<div class="pick" style="${vars}"><div class="pick-stage"><img src="media/${k(1)}.webp" alt="${m.names ? m.names[0] : ''}" decoding="async"></div><div class="pick-row" role="group">${nums.map(i => `<button type="button" data-shot="${k(i)}" data-name="${m.names ? `${String(i).padStart(2, '0')} ${m.names[i - 1]}` : ''}" aria-pressed="${i === 1}" aria-label="${m.names ? m.names[i - 1] : i}"><img src="media/${k(i)}-t.webp" alt="" loading="lazy"></button>`).join('')}${nums.slice(1).map(i => `<link rel="prefetch" href="media/${k(i)}.webp">`).join('')}</div></div>`;
   };
   const swatchHTML = cols => `<div class="swatch">${cols.map((col, c) => `<div class="sw-col">${col.map(([name, hex, rgb, cmyk, cls]) => `<button type="button" class="sw${cls ? ' ' + cls : ''}" style="background:#${hex}${c ? '; --f:2' : ''}" data-hex="#${hex}" aria-label="NOKKIN ${name} #${hex} 복사"><span class="sw-name">NOKKIN ${name}</span><dl><dt>HEX</dt><dd>${hex}</dd><dt>RGB</dt><dd>${rgb}</dd>${cmyk ? `<dt>CMYK</dt><dd>${cmyk}</dd>` : ''}</dl></button>`).join('')}</div>`).join('')}</div>`;
   const typerHTML = (logo, glyphs) => `<div><img class="nk-logo" src="media/${logo}" alt="NOKKIN 로고와 그리드" loading="lazy"><div class="nk-type" data-glyphs="media/${glyphs}"><div class="nk-type-bar"><span>Type Tester</span><span class="hint">English only</span></div><label class="nk-type-box"><input type="text" maxlength="40" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="characters" enterkeyhint="done" aria-label="녹인 서체로 써 보기 (A–Z)"><svg aria-hidden="true"></svg></label></div></div>`;
@@ -1390,7 +1390,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     const draw = () => {
       if (!G) return;
       const k = capPx() / CAP, maxW = Math.max(300, box.clientWidth / k);
-      const val = input.value.toUpperCase().replace(/[^A-Z ]/g, '').replace(/ {2,}/g, ' ');
+      const val = toKeys(input.value).toUpperCase().replace(/[^A-Z ]/g, '').replace(/ {2,}/g, ' ');
       const ghost = !val;
       const lines = layout(ghost ? PROMPT : val, maxW);
       let html = '', n = 0, w = 0;
@@ -1408,10 +1408,19 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
       svg.innerHTML = `<g${ghost ? ' class="ghost"' : ''}>${html}</g>${caret}`;
       shown = ghost ? 0 : n;
     };
+    // Typed with the Korean keyboard on? The keys still spell English, so 'ㅗㄷㅣㅣㅐ' is read as HELLO.
+    // The field itself is left alone, so the Korean input method is never interrupted mid-letter.
+    const KEY = { 'ㄱ': 'r', 'ㄲ': 'r', 'ㄴ': 's', 'ㄷ': 'e', 'ㄸ': 'e', 'ㄹ': 'f', 'ㅁ': 'a', 'ㅂ': 'q', 'ㅃ': 'q', 'ㅅ': 't', 'ㅆ': 't', 'ㅇ': 'd', 'ㅈ': 'w', 'ㅉ': 'w', 'ㅊ': 'c', 'ㅋ': 'z', 'ㅌ': 'x', 'ㅍ': 'v', 'ㅎ': 'g',
+      'ㅏ': 'k', 'ㅐ': 'o', 'ㅑ': 'i', 'ㅒ': 'o', 'ㅓ': 'j', 'ㅔ': 'p', 'ㅕ': 'u', 'ㅖ': 'p', 'ㅗ': 'h', 'ㅘ': 'hk', 'ㅙ': 'ho', 'ㅚ': 'hl', 'ㅛ': 'y', 'ㅜ': 'n', 'ㅝ': 'nj', 'ㅞ': 'np', 'ㅟ': 'nl', 'ㅠ': 'b', 'ㅡ': 'm', 'ㅢ': 'ml', 'ㅣ': 'l',
+      'ㄳ': 'rt', 'ㄵ': 'sw', 'ㄶ': 'sg', 'ㄺ': 'fr', 'ㄻ': 'fa', 'ㄼ': 'fq', 'ㄽ': 'ft', 'ㄾ': 'fx', 'ㄿ': 'fv', 'ㅀ': 'fg', 'ㅄ': 'qt' };
+    const L = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', V = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', T = ['', ...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+    const toKeys = t => [...t].map(ch => {
+      const c = ch.charCodeAt(0) - 0xAC00;
+      if (c >= 0 && c < 11172) return KEY[L[Math.floor(c / 588)]] + KEY[V[Math.floor(c % 588 / 28)]] + (T[c % 28] ? KEY[T[c % 28]] : '');
+      return KEY[ch] || ch;
+    }).join('');
     input.addEventListener('input', () => {
-      const bad = /[^A-Za-z ]/.test(input.value);
-      hint.classList.toggle('warn', bad);
-      if (bad) input.value = input.value.replace(/[^A-Za-z ]/g, '');
+      hint.classList.toggle('warn', /[^A-Za-z \u3131-\u318E\uAC00-\uD7A3]/.test(input.value));
       draw();
     });
     input.addEventListener('focus', () => box.classList.add('focus'));

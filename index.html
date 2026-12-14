@@ -229,12 +229,63 @@ img, video, .cut, .chunk { -webkit-user-select: none; user-select: none; -webkit
 .d-text.only-meta .d-meta { margin-top: 0; }
 .d-flow { display: flex; flex-wrap: wrap; --h: 140px; }
 .d-flow::after { content: ''; flex: 999 1 0; }
+.d-flow.fill { --h: var(--fh, 140px); }
+.d-flow.fill::after { display: none; }
+@media (max-width: 600px) { .d-flow.fill { --h: 118px; } }
 .d-flow button { flex: var(--r) 1 calc(var(--r) * var(--h)); aspect-ratio: var(--r); padding: 0; border: 0; background: none; cursor: zoom-in; display: block; }
 .d-flow button:hover img { filter: brightness(1.06); }
 .d-flow img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 700px) { .d-flow { --h: 110px; } }
 #v-profile .d-grid, #v-event .d-grid, #v-snap .d-grid { background: none; }
 .back { align-self: flex-end; margin-top: auto; padding-top: 120px; font-family: var(--en); font-size: 18px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* NOKKIN: a big picture with small ones under it; pressing a small one melts the big one into it */
+.pick { display: grid; gap: 26px; min-width: 0; }
+.pick-stage { position: relative; width: var(--w, 60%); justify-self: center; aspect-ratio: var(--ar); }
+.pick-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.pick-cap { margin: -12px 0 0; text-align: center; font-family: var(--en); font-size: 12px; letter-spacing: .04em; min-height: 1.5em; }
+.pick-row { display: grid; grid-template-columns: repeat(var(--cols), var(--tw, minmax(0, 1fr))); justify-content: center; gap: 12px 10px; }
+.pick-row button { all: unset; cursor: pointer; display: block; min-width: 0; aspect-ratio: var(--ar); opacity: .55; transition: opacity .3s, transform .45s var(--spring); }
+.pick-row button:hover { opacity: .85; transform: translateY(-3px); }
+.pick-row button[aria-pressed="true"] { opacity: 1; transform: translateY(-5px); }
+.pick-row button:focus-visible { outline: 1px solid var(--pfg); outline-offset: 4px; }
+.pick-row img { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* NOKKIN logo on its grid, and a line to type in the NOKKIN letters */
+.nk-logo { width: 100%; height: auto; display: block; }
+.nk-type { display: grid; gap: 10px; margin-top: 28px; }
+.nk-type-bar { display: flex; justify-content: space-between; gap: 12px; font-family: var(--en); font-size: 12px; border-bottom: 1px solid color-mix(in srgb, var(--pfg) 25%, transparent); padding-bottom: 8px; }
+.nk-type-bar .hint { opacity: .6; transition: opacity .3s; }
+.nk-type-bar .hint.warn { opacity: 1; }
+.nk-type-box { position: relative; display: block; min-height: calc(var(--cap, 64px) * 1.9); padding: 14px 0 10px; cursor: text; }
+.nk-type-box input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; font-size: 16px; color: transparent; background: none; caret-color: transparent; cursor: text; }
+.nk-type-box svg { display: block; width: 100%; height: auto; overflow: visible; fill: var(--pfg); }
+.nk-type-box .ghost { opacity: .22; }
+.nk-type-box .caret { animation: nk-blink 1.05s steps(1) infinite; }
+@keyframes nk-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+.nk-type-box .new { animation: nk-ink .55s var(--ease-out) both; }
+@keyframes nk-ink { from { opacity: 0; filter: blur(6px); transform: translateY(14px); } to { opacity: 1; filter: none; transform: none; } }
+/* NOKKIN colour chips: Leaf on the left, Petal on the right; a press copies the HEX */
+.swatch { display: grid; grid-template-columns: 1fr 1fr; font-family: var(--kr); font-size: 12px; line-height: 1.5; }
+.sw-col { display: flex; flex-direction: column; }
+.sw { all: unset; box-sizing: border-box; cursor: copy; flex: var(--f, 1) 1 0; min-height: 76px; padding: 12px 16px; display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 6px 12px; color: #111; transition: transform .35s var(--spring); }
+.sw.lt { color: #fff; }
+.sw.edge { box-shadow: inset 0 0 0 1px rgba(17, 17, 17, .14); }
+.sw:hover { transform: translateX(4px); }
+.sw:focus-visible { outline: 1px solid var(--pfg); outline-offset: -3px; }
+.sw dl { margin: 0; display: grid; grid-template-columns: auto auto; column-gap: 12px; font-variant-numeric: tabular-nums; }
+.sw dt { text-align: right; opacity: .8; }
+.sw dd { margin: 0; }
+.sw-name.done::after { content: ' · Copied'; }
+@media (max-width: 600px) {
+  .pick { gap: 18px; }
+  .pick-stage { width: var(--pw, var(--w)); }
+  .pick-row { grid-template-columns: repeat(var(--pcols, var(--cols)), var(--ptw, var(--tw, minmax(0, 1fr)))); gap: 10px 8px; }
+  .nk-type { margin-top: 18px; }
+  .swatch { font-size: 10px; }
+  .sw { flex: var(--f, 1) 1 auto; min-height: 0; padding: 9px 10px; grid-template-columns: 1fr; gap: 3px; }
+  .sw dl { column-gap: 8px; }
+  .sw dt { text-align: left; }
+}
 
 /* Up to the top on long project pages */
 .to-top {
@@ -672,7 +723,28 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
       meta: [['Date', '2025.09-2025.10'], ['Type', 'Spec Album Design'], ['Team', '장지윤, 오성건, 박예진, 이예은'], ['Role', 'Concept Development, Album Design'], ['Tools', 'Midjourney, GPT, Nano Banana, Kling AI, Adobe Photoshop, Adobe Premiere Pro']],
       media: ['mevv-1.jpg', 'mevv-2.jpg', { turn: ['gawon', 'ella', 'narin', 'suin', 'anna'] }], gap: 90,
       music: ['mevv-1.mp3', 'mevv-2.mp3', 'mevv-3.mp3', 'mevv-4.mp3'] },
-    { slug: 'nokkin', cat: 'branding', name: 'NOKKIN' },
+    { slug: 'nokkin', cat: 'branding', name: 'NOKKIN', bg: '#CAE8E2',
+      text: '차를 마시고 나면 젖은 찻잎이나 티백을 버려야 합니다. 녹인은 이러한 번거로움을 덜기 위한 티페이퍼 브랜드입니다. 티페이퍼는 종이처럼 얇은 차로, 물에 녹여 마십니다. 패키지를 열어 시간대에 어울리는 메인티 한 장을 물에 넣습니다. 향을 더하고 싶다면 그날의 기분에 맞는 서브티를 한 조각 떼어 넣습니다. 노르웨이 설화에는 흰 말의 모습으로 물가에 나타나는 물의 정령 ‘노켄’이 등장합니다. 녹인은 이 흰 말을 일상 속 쉼으로 이끄는 길잡이로 그렸습니다. 티페이퍼가 녹으면서 번지는 모습을 수채화 그래픽에 담았습니다. 전시장에는 수련이 떠 있는 작은 연못을 조성해, 수채화 속 흰 말이 거니는 물가의 풍경을 공간에 옮겼습니다.',
+      meta: [['Date', '2026.09-2026.12'], ['Type', 'Spec F&B Branding'], ['Team', 'Personal Project'], ['Tools', 'GPT, Claude, Higgsfield, Kling AI, Seedance, Adobe Photoshop, Adobe Illustrator, Runway']],
+      media: [{ shots: 'nk-poster', n: 3, ar: '5008 / 7063', w: '56%', pw: '72%', tw: '74px', ptw: '58px' }],
+      sections: [
+        { h: 'Logo & Typography', text: ['노르웨이 설화에 등장하는 흰 말의 꼬리와 수면에 이는 물결에서 곡선을 가져왔습니다. 설화의 신비로운 분위기가 느껴지도록 이 곡선을 살려 영문 글자꼴을 세리프체로 그렸습니다. 이를 바탕으로 나란히 놓인 두 K의 아래 획이 물결처럼 흐르도록 다듬어 ‘NOKKIN’ 로고를 완성했습니다.'], media: [{ logo: 'nk-logo.svg', typer: 'nk-glyphs.json' }] },
+        { h: 'Color System', text: ['녹인의 컬러는 노르웨이어로 ‘노켄의 장미’라 불리는 수련(nøkkerose)에서 가져왔습니다. 수련의 잎과 꽃잎에서 Leaf와 Petal을, 새벽부터 밤까지 바뀌는 하늘에서 Sky를 뽑았습니다.'],
+          media: [{ swatch: [
+            [['Leaf 00', 'CAE8E2', '202 232 226', '20 0 12 0', 'edge'], ['Leaf 01', 'F0F8F1', '240 248 241'], ['Leaf 02', 'D7EDE6', '215 237 230'], ['Leaf 03', 'B0DFDB', '176 223 219'], ['Leaf 04', '97D5C9', '151 213 201'], ['Leaf 05', '76B7A6', '118 183 166'], ['Leaf 06', '32675E', '50 103 94', '', 'lt'], ['Leaf 07', '1A3129', '26 49 41', '80 55 70 65', 'lt']],
+            [['Petal 00', 'FEF3F7', '254 243 247', '0 5 0 0'], ['Petal 01', 'FDE9F1', '253 233 241', '0 10 0 0'], ['Petal 02', 'EDD9DF', '237 217 223', '5 15 5 0'], ['Petal 03', 'E0C2D3', '224 194 211', '10 25 5 0']]] }] },
+        { h: 'Main Tea Package', text: ['메인티 패키지에서는 수련이 피고 지는 모습을 여덟 가지 메인티 패키지에 시간대별로 나누어 담았습니다. 티페이퍼가 물에 풀리는 모습에서 따온 그래픽 모티프를 살려, 수련의 윤곽이 바깥으로 부드럽게 번지도록 수채화 질감으로 표현했습니다.'],
+          media: [{ shots: 'nk-main', n: 8, ar: '1980 / 2499', w: '64%', pw: '86%', pcols: 4, names: ['DAGGRY', 'MORGEN', 'FORMIDDAG', 'MIDDAG', 'ETTERMIDDAG', 'SKUMRING', 'KVELD', 'NATT'] }] },
+        { h: 'Sub Tea Package', text: ['서브티 패키지에는 각 차의 재료에서 영감을 받은 풍경과 그 안에 머무는 흰 말 ‘녹인’의 모습을 일러스트로 담았습니다.'],
+          media: [{ shots: 'nk-sub', n: 12, cols: 6, ar: '1956 / 2499', w: '64%', pw: '86%', pcols: 4, names: ['GLINT', 'BREEZE', 'MIST', 'EMBERS', 'MEADOW', 'GROVE', 'DEW', 'BLOSSOM', 'NECTAR', 'SUNBEAM', 'BUD', 'BALMY'] }] },
+        { h: 'Tea Set Package', text: ['전체 티 패키지는 녹인의 그래픽 패턴을 적용한 간결한 형태로 디자인했습니다. 좌우로 펼쳐 원하는 개별 티 패키지를 손쉽게 꺼내고 다시 넣을 수 있습니다.'],
+          media: [{ shots: 'nk-set', n: 6, ar: '1958 / 2247', w: '58%', pw: '86%', pcols: 3, names: ['Outer 01 · Upper', 'Outer 01 · Lower', 'Outer 02 · Upper', 'Outer 02 · Lower', 'Outer 03 · Upper', 'Outer 03 · Lower'] }] },
+        { h: 'Present Package', text: ['추가 예정'], media: [] },
+        { h: 'Brand Film', text: ['브랜드 필름은 티페이퍼를 골라 마시는 과정을 중심으로 구성했습니다. 차를 준비하는 일상은 실사로 담고, 티페이퍼가 녹는 시간은 흰 말 ‘녹인’이 쉼으로 이끄는 수채화 애니메이션으로 풀어냈습니다. 물에 번지는 찻빛을 화면 전환에 활용해 실사와 애니메이션을 자연스럽게 연결했습니다.'],
+          media: [{ video: 'nokkin-film', mp4only: true, near: true, poster: 'nokkin-film-poster.jpg', ar: '3 / 2' }] },
+        { h: 'Exhibition', text: [],
+          media: [{ flow: 'nkex', h: 230, keys: ['e1', 'e2', 'e6', 'e3', 'e4', 'e5', 'e7', 'e8', 'e9', 'e10'], r: { e1: .6666, e2: .6666, e6: .6667, e3: 1.498, e4: 1.5, e5: 1.5, e7: .8, e8: .8, e9: .8, e10: 1.5 } }] },
+      ] },
     { slug: 'picto', cat: 'branding', name: 'Picto', bg: '#BDF0A5',
       text: 'Picto는 부모와 자녀가 떨어져 있는 돌봄 공백 동안, 아이의 상황과 감정의 맥락을 함께 전하는 스마트 웨어러블 기반 서비스입니다. 감정을 그림처럼 표현하고 기록하는 ‘Pic’과 부모에게 전달되는 방향을 뜻하는 ‘to’를 결합해 이름을 지었습니다. 다시 만난 부모와 아이가 하루를 함께 돌아보며, 떨어져 있던 시간의 경험이 대화와 가족의 이야기로 이어지도록 기획했습니다.',
       meta: [['Date', '2026.03-2026.06'], ['Type', 'Branding & Service Design'], ['Team', '장지윤, 이예빈, 안동권, 정해인, 김나현'], ['Role', 'Concept Development, Brand Film Production, App Wireframing, Product Design'], ['Tools', 'Figma, GPT, Nano Banana, Kling AI, Seedance, Eleven v3, Adobe Firefly, Adobe Photoshop']],
@@ -754,6 +826,16 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
   const TINT = { nokkin: '#BCE2D9', 'wow-gum': '#E9E5E5', kkakda: '#FBF0EC', gwanghapseong: '#D9D7D0', profile: '#EAE7E3', event: '#DCDCDF', snap: '#E5E0D5', sss: '#DCDBD8', poster: '#F7F1B3', 'club-annual-zine': '#E3E4E3' };
   // English for each project page (the switch at the bottom right); names of people stay as written
   const EN = {
+    nokkin: { text: 'After a cup of tea, the wet leaves or tea bag have to be thrown away. NOKKIN is a tea paper brand made to take away that hassle. Tea paper is tea as thin as paper, melted into water to drink. Open the package and drop in one sheet of the main tea that suits the time of day. For more aroma, tear off a piece of the sub tea that fits the day’s mood. Norwegian folklore tells of ‘Nøkken’, a water spirit that appears by the water as a white horse. NOKKIN draws this white horse as a guide that leads you to rest in everyday life. The way tea paper spreads as it melts is captured in watercolor graphics. In the exhibition space, a small pond with floating water lilies brings the waterside where the white horse wanders into the room.',
+      sections: [
+        ['The curves come from the tail of the white horse in Norwegian folklore and the ripples on the water. To carry the tale’s mysterious mood, these curves shape a serif alphabet. On top of it, the lower strokes of the two Ks side by side were refined to flow like ripples, completing the ‘NOKKIN’ logo.'],
+        ['NOKKIN’s colors come from the water lily, called ‘Nøkken’s rose’ (nøkkerose) in Norwegian. Leaf and Petal come from the lily’s leaves and petals, and Sky from the sky as it changes from dawn to night.'],
+        ['The main tea packages divide a water lily opening and closing across eight main teas, one for each time of day. Carrying over a graphic motif taken from tea paper dissolving in water, the lily’s outline softly bleeds outward in a watercolor texture.'],
+        ['The sub tea packages illustrate landscapes inspired by each tea’s ingredients, with ‘NOKKIN’, the white horse, resting in each one.'],
+        ['The tea set package wears NOKKIN’s graphic pattern in a simple form. It opens out to both sides, so any single tea package can be taken out and put back with ease.'],
+        ['Coming soon'],
+        ['The brand film follows choosing and drinking tea paper. The everyday moments of making tea are filmed in live action, and the time the tea paper melts becomes a watercolor animation in which ‘NOKKIN’, the white horse, leads you to rest. Tea colors spreading in water serve as scene transitions, joining live action and animation seamlessly.'],
+        []] },
     hearts2house: { text: 'Hearts2House is a fictional F&B brand that turns the world of Hearts2Hearts into desserts. Built around a hideout where the members hold a pajama party, it reimagines the S2 logo as a cake and uses beds, pillows and horseshoes as motifs for the desserts and packaging. Lucky symbols and messages are hidden throughout, so fans can enjoy finding them.',
       sections: [['The Hearts2House logo reinterprets S2, the identity of Hearts2Hearts, for a dessert brand. The S2 grows into a cake, and the candle on top and the split down the middle stand for the pajama party and ‘desserts made to share’. Inspired by paper folding, its shapes look cut out with scissors, giving it the warm, handmade feel of something friends made together.'], []] },
     mevvment: { text: 'MEVVMENT is a fictional album project that positions MEOVV with an exclusive, charismatic and seductive image. With the hunter as its theme, it captures the members keeping a sharp eye on the world and instinctively locking onto their target. The name joins MEOVV and Moment, and the album takes the form of fish keyrings, a cat’s prey. Each keyring is built differently to reflect each member’s color and character.' },
@@ -832,6 +914,15 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
   const textHTML = (paras, en) => paras.map(t => `<p${en ? ' class="l-ko"' : ''}>${esc(t)}</p>`).join('') + (en || []).map(t => `<p class="l-en">${esc(t)}</p>`).join('');
   const metaHTML = m => `<dl class="d-meta">${m.map(([k, v]) => `<dt>${k}</dt><dd>${both(v, metaEn(v))}</dd>`).join('')}</dl>`;
   // Media: an image file name, { row } for images side by side (hold: a grey block for images still to come), { src, w } for a narrower image, or { yt } for a YouTube film, { video } for a file in media/, { spin } for keyrings turning in 3D
+  // Justified rows of photos that open large (NOKKIN Exhibition): media/<ph>-<key>-s.jpg, opened media/<ph>-<key>.jpg
+  const flowHTML = (ph, keys, rat, h) => `<div class="d-flow fill" data-photos="${ph}" data-tour="${keys.join(' ')}"${h ? ` style="--fh:${h}px"` : ''}>${keys.map(n => `<button type="button" data-zoom="${n}" data-r="${rat[n]}" style="--r:${rat[n]}" aria-label="사진 크게 보기"><img src="media/${ph}-${n}-s.jpg" alt="" loading="lazy"></button>`).join('')}</div>`;
+  const pickHTML = m => {
+    const k = i => `${m.shots}-${i}`, nums = Array.from({ length: m.n }, (_, i) => i + 1);
+    const vars = [['--ar', m.ar], ['--w', m.w], ['--pw', m.pw], ['--cols', m.cols || m.n], ['--pcols', m.pcols], ['--tw', m.tw], ['--ptw', m.ptw]].filter(([, v]) => v).map(([n, v]) => `${n}:${v}`).join('; ');
+    return `<div class="pick" style="${vars}"><div class="pick-stage"><img src="media/${k(1)}.webp" alt="${m.names ? m.names[0] : ''}" decoding="async"></div>${m.names ? `<p class="pick-cap">01 ${m.names[0]}</p>` : ''}<div class="pick-row" role="group">${nums.map(i => `<button type="button" data-shot="${k(i)}" data-name="${m.names ? `${String(i).padStart(2, '0')} ${m.names[i - 1]}` : ''}" aria-pressed="${i === 1}" aria-label="${m.names ? m.names[i - 1] : i}"><img src="media/${k(i)}-t.webp" alt="" loading="lazy"></button>`).join('')}${nums.slice(1).map(i => `<link rel="prefetch" href="media/${k(i)}.webp">`).join('')}</div></div>`;
+  };
+  const swatchHTML = cols => `<div class="swatch">${cols.map((col, c) => `<div class="sw-col">${col.map(([name, hex, rgb, cmyk, cls]) => `<button type="button" class="sw${cls ? ' ' + cls : ''}" style="background:#${hex}${c ? '; --f:2' : ''}" data-hex="#${hex}" aria-label="NOKKIN ${name} #${hex} 복사"><span class="sw-name">NOKKIN ${name}</span><dl><dt>HEX</dt><dd>${hex}</dd><dt>RGB</dt><dd>${rgb}</dd>${cmyk ? `<dt>CMYK</dt><dd>${cmyk}</dd>` : ''}</dl></button>`).join('')}</div>`).join('')}</div>`;
+  const typerHTML = (logo, glyphs) => `<div><img class="nk-logo" src="media/${logo}" alt="NOKKIN 로고와 그리드" loading="lazy"><div class="nk-type" data-glyphs="media/${glyphs}"><div class="nk-type-bar"><span>Type Tester</span><span class="hint">English only</span></div><label class="nk-type-box"><input type="text" maxlength="40" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="characters" enterkeyhint="done" aria-label="녹인 서체로 써 보기 (A–Z)"><svg aria-hidden="true"></svg></label></div></div>`;
   const imgs = list => list.map(m => {
     if (typeof m === 'string') return `<img src="media/${m}" alt="" loading="lazy" decoding="async">`;
     if (m.row) return `<div class="d-row${m.hold ? ' hold' : ''}${m.fit ? ' fit' : ''}" style="--n:${m.n || m.row.length}; --r:${m.r || 'auto'}${m.hold ? `; aspect-ratio:${m.hold}` : ''}">${m.row.map(f => `<img src="media/${f}" alt="" loading="lazy" decoding="async">`).join('')}</div>`;
@@ -839,11 +930,15 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     // The Artifact viewer can't embed YouTube, so there the film is a picture that opens it on YouTube
     if (m.yt && IN_ARTIFACT) return `<a class="film poster" href="https://youtu.be/${m.yt}" target="_blank" rel="noopener"${m.poster ? '' : ' style="background:#000"'}>${m.poster ? `<img src="media/${m.poster}" alt="">` : ''}<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>YouTube에서 보기</span></a>`;
     if (m.yt) return `<div class="film" data-yt="${m.yt}"${m.auto === false ? ' data-wait' : ''}></div>`;
-    if (m.video) return `<div class="film"${m.ar ? ` style="aspect-ratio:${m.ar}"` : ''}><video data-auto playsinline loop preload="metadata"${m.silent ? ' data-silent muted' : ''}${m.poster ? ` poster="media/${m.poster}"` : ''}><source src="media/${m.video}.mp4" type="video/mp4">${m.mp4only ? '' : `<source src="media/${m.video}.webm" type="video/webm">`}</video></div>`;
+    if (m.video) return `<div class="film"${m.ar ? ` style="aspect-ratio:${m.ar}"` : ''}><video ${m.near ? 'data-near' : 'data-auto'} playsinline loop preload="${m.near ? 'none' : 'metadata'}"${m.silent ? ' data-silent muted' : ''}${m.poster ? ` poster="media/${m.poster}"` : ''}><source src="media/${m.video}.mp4" type="video/mp4">${m.mp4only ? '' : `<source src="media/${m.video}.webm" type="video/webm">`}</video></div>`;
     if (m.wear) return `<div class="wear"><div class="wear-bands" role="group" aria-label="팔찌 색 고르기">${m.wear.map(([b, a, l], i) => `<button type="button" data-arm="${a}" aria-pressed="${i === 0}" aria-label="${l}"><img src="media/picto-bandbtn-${b}.webp" alt=""></button>`).join('')}</div><div class="wear-arm"><img src="media/picto-wrist-${m.wear[0][1]}.webp" alt="팔찌를 찬 아이 손"></div>${m.wear.map(([, a]) => `<link rel="prefetch" href="media/picto-wrist-${a}.webp">`).join('')}</div>`;
     if (m.emo) return `<div class="emo"><div class="emo-big"><img src="media/emo-${m.emo[0][0]}.png" alt="${m.emo[0][1]}"></div><div class="emo-row" role="group" aria-label="감정 그래픽">${m.emo.map(([k, l], i) => `<button type="button" data-emo="${k}" aria-pressed="${i === 0}"><img src="media/emo-${k}-s.png" alt=""><span>${l}</span></button>`).join('')}</div></div>`;
     if (m.turn) return `<div class="turn"><div class="turn-stage" data-key="${m.turn[0]}" aria-label="키링을 끌어서 돌려 볼 수 있어요"><img src="media/turn-${m.turn[0]}.webp" alt="" draggable="false"><canvas width="600" height="600"></canvas></div>${m.turn.length > 1 ? `<div class="turn-row" role="group" aria-label="키링 고르기">${m.turn.map((k, i) => `<button type="button" data-turn="${k}" aria-pressed="${i === 0}" aria-label="${k} 키링"><img src="media/turn-${k}.webp" alt=""></button>`).join('')}</div>` : ''}</div>`;
     if (m.model) return `<model-viewer class="key-model" src="media/${m.model}" poster="media/${m.poster}" alt="Mevvment 키링 3D" loading="lazy" auto-rotate auto-rotate-delay="0" rotation-per-second="40deg" camera-controls disable-zoom disable-pan interaction-prompt="none" camera-orbit="0deg 90deg 105%" min-camera-orbit="auto 90deg auto" max-camera-orbit="auto 90deg auto" environment-image="neutral" tone-mapping="neutral" exposure="1.3" shadow-intensity="0"></model-viewer>`;
+    if (m.shots) return pickHTML(m);
+    if (m.swatch) return swatchHTML(m.swatch);
+    if (m.typer) return typerHTML(m.logo, m.typer);
+    if (m.flow) return flowHTML(m.flow, m.keys, m.r, m.h);
     if (m.spin) return `<div class="spin3d" data-keys="${m.spin.join(' ')}" aria-label="키링을 끌어서 돌려 볼 수 있어요"><div class="key3d"><img class="front" src="media/key-${m.spin[0]}.jpg" alt="" draggable="false"><img class="back" src="media/key-${m.spin[1 % m.spin.length]}.jpg" alt="" draggable="false"></div></div>`;
     return '';
   }).join('');
@@ -1222,6 +1317,100 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
       { duration: reduceMotion() ? 1 : 620, delay: 120, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' });
   });
 
+  // ---------- NOKKIN: a small picture pressed melts the big one into it ----------
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-shot]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+    const wrap = b.closest('.pick'), stage = $('.pick-stage', wrap), cap = $('.pick-cap', wrap);
+    $$('[data-shot]', wrap).forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('img', stage).forEach(old => old.animate([{ opacity: 1 }, { opacity: 0, filter: 'blur(8px)', transform: 'translateY(12px) scale(1.01)' }],
+      { duration: reduceMotion() ? 1 : 480, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }).finished.then(() => old.remove()));
+    const img = new Image(); img.alt = b.getAttribute('aria-label'); img.decoding = 'async'; img.src = `media/${b.dataset.shot}.webp`;
+    stage.appendChild(img);
+    img.animate([{ opacity: 0, filter: 'blur(10px)', transform: 'scale(.985)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }],
+      { duration: reduceMotion() ? 1 : 640, delay: 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+    if (cap) cap.textContent = b.dataset.name;
+  });
+  // ---------- NOKKIN: colour chips copy their HEX ----------
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.sw[data-hex]'); if (!b) return;
+    const n = $('.sw-name', b);
+    (navigator.clipboard?.writeText(b.dataset.hex) || Promise.reject()).then(() => {
+      n.classList.add('done'); clearTimeout(b._t); b._t = setTimeout(() => n.classList.remove('done'), 1200);
+    }).catch(() => {});
+  });
+  // ---------- NOKKIN: type in the NOKKIN letters (outlines taken from the typeface file) ----------
+  $$('.nk-type').forEach(wrap => {
+    const box = $('.nk-type-box', wrap), input = $('input', box), svg = $('svg', box), hint = $('.hint', wrap);
+    const CAP = 120, GAP = 12, SPACE = 52, LINE = 210;
+    // letters whose swash reaches under a neighbour sit closer, as in the type sheet
+    const KERN_R = { R: -14, X: -10, K: -8 }, KERN_L = { K: -6 };
+    let G = null, shown = 0;
+    const PROMPT = 'TYPE A SENTENCE';
+    const layout = (text, maxW) => {
+      // words of glyphs, wrapped to the box; KK is drawn with the logo's flowing pair
+      const lines = [[]]; let x = 0;
+      const words = text.split(' ');
+      words.forEach((w, wi) => {
+        const gl = []; let wx = 0;
+        for (let i = 0; i < w.length; i++) {
+          const key = w[i] === 'K' && w[i + 1] === 'K' && G.KK ? 'KK' : w[i];
+          const g = G[key]; if (!g) continue;
+          if (key === 'KK') i++;
+          wx += KERN_L[key] || 0; gl.push([key, wx]); wx += g.w + GAP + (KERN_R[key[key.length - 1]] || 0);
+        }
+        const ww = Math.max(0, wx - GAP);
+        if (x > 0 && x + ww > maxW) { lines.push([]); x = 0; }
+        gl.forEach(([k, gx]) => lines[lines.length - 1].push([k, x + gx]));
+        x += wx + (wi < words.length - 1 ? SPACE : 0);
+        if (wi === words.length - 1) lines[lines.length - 1].end = x;
+      });
+      if (lines[lines.length - 1].end == null) lines[lines.length - 1].end = x;
+      return lines;
+    };
+    const capPx = () => matchMedia('(max-width: 600px)').matches ? 36 : 60;
+    const draw = () => {
+      if (!G) return;
+      const k = capPx() / CAP, maxW = Math.max(300, box.clientWidth / k);
+      const val = input.value.toUpperCase().replace(/[^A-Z ]/g, '').replace(/ {2,}/g, ' ');
+      const ghost = !val;
+      const lines = layout(ghost ? PROMPT : val, maxW);
+      let html = '', n = 0, w = 0;
+      lines.forEach((ln, li) => {
+        const y = li * LINE + CAP;
+        ln.forEach(([key, x]) => {
+          html += `<g transform="translate(${(x + (ghost ? 18 : 0)).toFixed(1)} ${y})"><path${!ghost && n >= shown ? ' class="new"' : ''} d="${G[key].d}"/></g>`; n++;
+          w = Math.max(w, x + G[key].w);
+        });
+      });
+      const last = lines[lines.length - 1], cx = ghost ? 0 : (last.end || 0) + 4;
+      const caret = `<rect class="caret" x="${cx.toFixed(1)}" y="${ghost ? -6 : (lines.length - 1) * LINE - 6}" width="5" height="${CAP + 12}"/>`;
+      const H = (lines.length - 1) * LINE + CAP + 40, W = maxW;
+      svg.setAttribute('viewBox', `-4 -6 ${(W + 8).toFixed(1)} ${H + 6}`);
+      svg.innerHTML = `<g${ghost ? ' class="ghost"' : ''}>${html}</g>${caret}`;
+      shown = ghost ? 0 : n;
+    };
+    input.addEventListener('input', () => {
+      const bad = /[^A-Za-z ]/.test(input.value);
+      hint.classList.toggle('warn', bad);
+      if (bad) input.value = input.value.replace(/[^A-Za-z ]/g, '');
+      draw();
+    });
+    input.addEventListener('focus', () => box.classList.add('focus'));
+    input.addEventListener('blur', () => box.classList.remove('focus'));
+    new ResizeObserver(() => { shown = 1e9; draw(); }).observe(box);
+    const load = () => fetch(wrap.dataset.glyphs).then(r => r.json()).then(j => { G = j; draw(); }).catch(() => {});
+    // the letters load when the section comes near
+    const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '600px' });
+    io.observe(wrap);
+  });
+  // ---------- Films far down a page start when scrolled to, and stop when scrolled away ----------
+  const nearIO = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => {
+    if (!on) { if (!v.paused) v.pause(); return; }
+    if (v.dataset.played) return; v.dataset.played = 1;
+    v.muted = false; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+  }), { threshold: .55 });
+  $$('video[data-near]').forEach(v => nearIO.observe(v));
+
   // ---------- Picto: tapping a band puts that colour on the child's wrist ----------
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-arm]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
@@ -1249,6 +1438,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
   function stopFilms(view) {
     $$('.film[data-yt]', view).forEach(f => { f.innerHTML = ''; });
     $$('video[data-auto]', view).forEach(v => v.pause());
+    $$('video[data-near]', view).forEach(v => { v.pause(); delete v.dataset.played; });
   }
 
   // One click on a film opens it large; closing puts the same player back where it was, still playing

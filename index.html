@@ -434,6 +434,14 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
 .vpick-row button[aria-pressed="true"] img { opacity: 1; }
 .vpick-row button[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 4px; }
 .vpick-row button:focus-visible { outline: 1px solid var(--fg); outline-offset: 4px; }
+/* tall (9:16) films, like the dessert picker: a narrow film and small dimmed thumbnails that lift when chosen */
+.vpick.tall > .film { width: min(360px, 62%); justify-self: center; }
+.vpick.tall .vpick-row { gap: 12px; }
+.vpick.tall .vpick-row button { width: 64px; gap: 6px; font-size: 12px; transition: transform .45s var(--spring); }
+.vpick.tall .vpick-row img { aspect-ratio: var(--ar); border-radius: 4px; }
+.vpick.tall .vpick-row button:hover img { transform: none; }
+.vpick.tall .vpick-row button:hover { transform: translateY(-3px); }
+.vpick.tall .vpick-row button[aria-pressed="true"] { transform: translateY(-5px); }
 .emo { display: grid; gap: 26px; }
 .emo-big { position: relative; aspect-ratio: 730 / 545; display: grid; place-items: center; }
 .emo-big img { position: absolute; inset: 0; margin: auto; max-width: 74%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
@@ -894,6 +902,10 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
       text: '룬아의 커피챗은 넥스트 디자인 스쿨에서 다양한 분야의 사람들을 만나 일과 커리어에 관한 이야기를 나누는 유튜브 인터뷰 콘텐츠입니다. 각자의 일을 시작한 계기와 커리어를 만들어온 과정, 일에 대한 생각을 편안한 대화로 전합니다.',
       meta: [['Date', '2026.10'], ['Type', 'YouTube Interview Series'], ['Team', 'Internship Project (로고 : 강혜민)'], ['Tools', 'Adobe Premiere Pro, Adobe After Effects, ChatGPT']],
       media: [{ pick: [['luna-sky2', 'Sky'], ['luna-green2', 'Green']] }] },
+    { slug: 'intern-log', cat: 'video', name: 'Intern Log', bg: '#4E8F50',
+      text: '인턴일지는 넥스트 디자인 스쿨 인턴들이 약 한 달 간격으로 각자 만들어 공식 인스타그램에 올리는 콘텐츠입니다. 게시글로 만드는 인턴도 있지만, 저는 출근부터 촬영·편집 같은 실제 업무, 홍대 주변 일상까지 하루를 시간 순서대로 따라가는 일상 브이로그 릴스로 만들었습니다. 프리미어 프로로 편집하고, 인턴일지 로고 모션은 애프터 이펙트로 만들었습니다.',
+      meta: [['Date', '2026.09-2026.12'], ['Type', 'Instagram Content Series'], ['Team', 'Personal Project'], ['Client', 'NEXDIS Design School'], ['Tools', 'Adobe Premiere Pro, Adobe After Effects']],
+      media: [{ pick: [['intern-1215', '12.15'], ['intern-1020', '10.20'], ['intern-0923', '09.23']], ar: '9 / 16' }] },
     { slug: 'my-lovely-liar', cat: 'video', name: 'My Lovely Liar', bg: '#E9DBE5',
       text: '드라마 〈소용없어 거짓말〉의 기존 장면을 재구성한 가상 티저 영상입니다. 거짓말을 구별하는 목솔희와 정체를 숨긴 김도하의 대비를 중심으로, 두 인물의 소개부터 만남과 로맨스의 시작까지 45초 안에 압축했습니다. 주요 대사를 중심으로 장면을 연결하고, 인물 전환에 맞춘 타이포그래피와 핑크 포인트 컬러를 활용해 미스터리와 로맨틱 코미디가 공존하는 작품의 분위기를 담았습니다.',
       meta: [['Date', '2023.08'], ['Type', 'Drama Spec Teaser'], ['Team', 'Personal Project'], ['Tools', 'Adobe Premiere Pro, Adobe After Effects, Adobe Illustrator, Adobe Photoshop']],
@@ -955,6 +967,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     kkakda: { name: 'To Peel', text: '〈To Peel〉 is a photo and video project that begins with the question, ‘What can we call an apple?’ Through a real apple, an apple-shaped pencil sharpener, peeled skin and letters made from that peel, it follows how the idea of an apple shifts with form and function, time and language. Opening and closing with ‘This is not an apple,’ it explores the gap between what we see and what we name.' },
     gwanghapseong: { name: 'Photosynthesis', text: '〈Photosynthesis〉 is a photo project that starts from Whee In’s song of the same name and expresses comfort and rest in everyday life. Reading ‘Photosynthesis’ as ‘Photo + Synthesis’, it photographs people resting in the sunlight and weaves them into one landscape. Warm yellows and greens and a fairy-tale composition carry the comfort of setting worries down for a while and resting with someone.' },
     bbycakes: { text: 'A fictional music video that shows a relationship changed by a lover’s cheating through a cake’s changing colors and collapse. A third person coats the pink cake the main character made in mint, picturing the moment someone else steps into the relationship. Sweet cakes and bright colors keep the song’s upbeat mood until, at the end, the cake is torn down to show the feeling of facing betrayal.' },
+    'intern-log': { text: 'Intern Log is a content series that Next Design School interns each make about once a month for the school’s official Instagram. Some interns make it as feed posts; I made mine as daily vlog Reels that follow a day in time order, from the commute and real work such as shooting and editing to everyday life around Hongdae. Edited in Adobe Premiere Pro, with the Intern Log logo motion made in Adobe After Effects.' },
     'lunas-coffee-chat': { text: 'Luna’s Coffee Chat is a YouTube interview series at Next Design School that meets people from many fields to talk about work and careers. In relaxed conversation, each guest shares how they started, how they built their career and how they think about their work.' },
     'my-lovely-liar': { text: 'A fictional teaser that recomposes scenes from the drama 〈My Lovely Liar〉. Centered on the contrast between Mok Sol-hee, who can tell when people lie, and Kim Do-ha, who hides who he is, it compresses their introductions, their meeting and the start of their romance into 45 seconds. Scenes are linked by key lines, with typography timed to each character change and pink accents, capturing a show where mystery and romantic comedy live side by side.' },
   };
@@ -1054,7 +1067,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     if (m.video) return `<div class="film"${m.ar ? ` style="aspect-ratio:${m.ar}"` : ''}><video ${m.near ? 'data-near' : 'data-auto'} playsinline loop preload="${m.near ? 'none' : 'metadata'}"${m.silent ? ' data-silent muted' : ''}${m.poster ? ` poster="media/${m.poster}"` : ''}><source src="media/${m.video}.mp4" type="video/mp4">${m.mp4only ? '' : `<source src="media/${m.video}.webm" type="video/webm">`}</video></div>`;
     if (m.wear) return `<div class="wear"><div class="wear-bands" role="group" aria-label="팔찌 색 고르기">${m.wear.map(([b, a, l], i) => `<button type="button" data-arm="${a}" aria-pressed="${i === 0}" aria-label="${l}"><img src="media/picto-bandbtn-${b}.webp" alt=""></button>`).join('')}</div><div class="wear-arm"><img src="media/picto-wrist-${m.wear[0][1]}.webp" alt="팔찌를 찬 아이 손"></div>${m.wear.map(([, a]) => `<link rel="prefetch" href="media/picto-wrist-${a}.webp">`).join('')}</div>`;
     // { pick: [[file, label], ...] } one film with small versions below to switch between
-    if (Array.isArray(m.pick)) return `<div class="vpick"><div class="film" style="aspect-ratio:16 / 9"><video data-auto playsinline loop preload="metadata" poster="media/${m.pick[0][0]}-poster.jpg"><source src="media/${m.pick[0][0]}.mp4" type="video/mp4"></video></div><div class="vpick-row" role="group" aria-label="영상 버전 고르기">${m.pick.map(([k, l], i) => `<button type="button" data-vpick="${k}" aria-pressed="${i === 0}"><img src="media/${k}-s.jpg" alt=""><span>${l}</span></button>`).join('')}</div></div>`;
+    if (Array.isArray(m.pick)) return `<div class="vpick${m.ar ? ' tall' : ''}" style="--ar:${m.ar || '16 / 9'}"><div class="film" style="aspect-ratio:${m.ar || '16 / 9'}"><video data-auto playsinline loop preload="metadata" poster="media/${m.pick[0][0]}-poster.jpg"><source src="media/${m.pick[0][0]}.mp4" type="video/mp4"></video></div><div class="vpick-row" role="group" aria-label="영상 버전 고르기">${m.pick.map(([k, l], i) => `<button type="button" data-vpick="${k}" aria-pressed="${i === 0}"><img src="media/${k}-s.jpg" alt=""><span>${l}</span></button>`).join('')}</div></div>`;
     if (m.emo) return `<div class="emo"><div class="emo-big"><img src="media/emo-${m.emo[0][0]}.png" alt="${m.emo[0][1]}"></div><div class="emo-row" role="group" aria-label="감정 그래픽">${m.emo.map(([k, l], i) => `<button type="button" data-emo="${k}" aria-pressed="${i === 0}"><img src="media/emo-${k}-s.png" alt=""><span>${l}</span></button>`).join('')}</div></div>`;
     if (m.turn) return `<div class="turn"><div class="turn-stage" data-key="${m.turn[0]}" aria-label="키링을 끌어서 돌려 볼 수 있어요"><img src="media/turn-${m.turn[0]}.webp" alt="" draggable="false"><canvas width="600" height="600"></canvas></div>${m.turn.length > 1 ? `<div class="turn-row" role="group" aria-label="키링 고르기">${m.turn.map((k, i) => `<button type="button" data-turn="${k}" aria-pressed="${i === 0}" aria-label="${k} 키링"><img src="media/turn-${k}.webp" alt=""></button>`).join('')}</div>` : ''}</div>`;
     if (m.model) return `<model-viewer class="key-model" src="media/${m.model}" poster="media/${m.poster}" alt="Mevvment 키링 3D" loading="lazy" auto-rotate auto-rotate-delay="0" rotation-per-second="40deg" camera-controls disable-zoom disable-pan interaction-prompt="none" camera-orbit="0deg 90deg 105%" min-camera-orbit="auto 90deg auto" max-camera-orbit="auto 90deg auto" environment-image="neutral" tone-mapping="neutral" exposure="1.3" shadow-intensity="0"></model-viewer>`;
@@ -1196,7 +1209,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
   // ---------- The ring on the Projects page ----------
   // Turns slowly, then breaks into a wave of small circles, gathers into a pile, scatters to the
   // edges of the screen and closes back into the ring. A circle under the pointer holds everything.
-  const ORDER = ['mevvment', 'lunas-coffee-chat', 'nokkin', 'hearts2house', 'event', 'double-a', 'profile', 'wow-gum', 'my-lovely-liar',
+  const ORDER = ['mevvment', 'intern-log', 'lunas-coffee-chat', 'nokkin', 'hearts2house', 'event', 'double-a', 'profile', 'wow-gum', 'my-lovely-liar',
     'snap', 'gwanghapseong', 'kkakda', 'club-annual-zine', 'sss', 'poster', 'picto', 'bbycakes'];
   const ring = $('#ring');
   const orbs = ORDER.map((slug, i) => {

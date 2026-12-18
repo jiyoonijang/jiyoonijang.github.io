@@ -1209,8 +1209,10 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
   // ---------- The ring on the Projects page ----------
   // Turns slowly, then breaks into a wave of small circles, gathers into a pile, scatters to the
   // edges of the screen and closes back into the ring. A circle under the pointer holds everything.
-  const ORDER = ['mevvment', 'intern-log', 'lunas-coffee-chat', 'nokkin', 'hearts2house', 'event', 'double-a', 'profile', 'wow-gum', 'my-lovely-liar',
-    'snap', 'gwanghapseong', 'kkakda', 'club-annual-zine', 'sss', 'poster', 'picto', 'bbycakes'];
+  const ORDER = ['mevvment', 'intern-log', 'lunas-coffee-chat', 'nokkin', 'event', 'double-a', 'profile', 'wow-gum', 'my-lovely-liar', 'snap',
+    'gwanghapseong', 'kkakda', 'club-annual-zine', 'sss', 'poster', 'hearts2house', 'picto', 'bbycakes'];
+  // the two newest brandings sit on top of their neighbours, upper right and upper left of the ring
+  const TOP = ['nokkin', 'hearts2house'];
   const ring = $('#ring');
   const orbs = ORDER.map((slug, i) => {
     const p = BY[slug], el = document.createElement('a');
@@ -1218,7 +1220,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
     el.innerHTML = `<img src="${circle(p)}" alt="">`;
     ring.appendChild(el);
     const seed = Math.sin(i * 12.9898) * 43758.5453;
-    return { el, i, rnd: seed - Math.floor(seed), pose: null, from: null };
+    return { el, i, rnd: seed - Math.floor(seed), pose: null, from: null, top: TOP.includes(slug) };
   });
   const N = orbs.length;
   let ringRot = 0, ringHold = false;
@@ -1276,7 +1278,7 @@ html.light-ui .lang { color: #FFFFFF; } /* on the cover photo and on dark projec
       }
       o.fx = lerp(o.fx || 0, fx, Math.min(1, dt * 6)); o.fy = lerp(o.fy || 0, fy, Math.min(1, dt * 6));
       o.el.style.transform = `translate(${cx + p.x * k + o.fx}px, ${cy + p.y * k + o.fy}px) rotate(${p.r + nx * 8 * (o.rnd - .5)}deg) scale(${p.s})`;
-      o.el.style.zIndex = p.z;
+      o.el.style.zIndex = p.z + (o.top ? 100 : 0);
     });
   }
 
